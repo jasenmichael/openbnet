@@ -1,0 +1,87 @@
+name: Release
+
+# Two jobs, one source of truth (VERSION):
+# - prepare (manual): cuts [Unreleased] into a release, bumps VERSION, opens a release PR.
+# - publish (on merge): when VERSION changes on main, tags v<VERSION>, creates the GitHub release,
+#   then runs `mise run publish` if that task exists.
+#
+# PRs and pushes made with the default GITHUB_TOKEN do not trigger other workflows, so CI will not
+# run on the release PR. Add a fine-grained token as the RELEASE_TOKEN secret if you want it to.
+
+on:
+  push:
+    branches: [main]
+    paths: [VERSION]
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "Bump: auto (from the changelog), major, minor or patch"
+        required: false
+        default: auto
+        type: choice
+        options: [auto, major, minor, patch]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          token: ${{ secrets.RELEASE_TOKEN || github.token }}
+      - uses: jdx/mise-action@v4
+      - name: Cut the release
+        id: cut
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          node scripts/workspace/release.mjs prepare --bump "$BUMP"
+          echo "version=$(cat VERSION)" >> "$GITHUB_OUTPUT"
+      - name: Open the release PR
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+          VERSION: ${{ steps.cut.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "release/v$VERSION"
+          git add -A
+          git commit -m "chore(release): v$VERSION"
+          git push -u origin "release/v$VERSION"
+          node scripts/workspace/release.mjs notes "$VERSION" > "$RUNNER_TEMP/notes.md"
+          gh pr create --base main --title "chore(release): v$VERSION" --body-file "$RUNNER_TEMP/notes.md"
+
+  publish:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: jdx/mise-action@v4
+      - name: Tag and create the GitHub release
+        id: tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          if git rev-parse -q --verify "refs/tags/v$VERSION" >/dev/null; then
+            echo "v$VERSION is already tagged."; echo "created=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if ! node scripts/workspace/release.mjs notes "$VERSION" > "$RUNNER_TEMP/notes.md"; then
+            echo "CHANGELOG.md has no [$VERSION] section; not releasing."; echo "created=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          gh release create "v$VERSION" --target "$GITHUB_SHA" --title "v$VERSION" --notes-file "$RUNNER_TEMP/notes.md"
+          echo "created=true" >> "$GITHUB_OUTPUT"
+      - name: Publish packages
+        if: steps.tag.outputs.created == 'true'
+        run: |
+          if mise tasks ls 2>/dev/null | awk '{print $1}' | grep -qx publish; then
+            mise run publish
+          else
+            echo "No 'publish' task in mise.toml; nothing to publish."
+          fi

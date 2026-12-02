@@ -1,0 +1,68 @@
+# Tool versions and the task contract for this repo. CI runs `mise run ci`.
+# Pin exact versions with `mise use --pin <tool>@<version>`; packages may add their own mise.toml.
+
+[tools]
+node = "lts"
+pnpm = "latest"
+rust = "stable"
+
+[tasks.doctor]
+description = "Check the repo against the workspace layout"
+run = "node scripts/workspace/doctor.mjs"
+
+[tasks.setup]
+description = "Install and link this project's agent skills"
+run = "node scripts/workspace/skills-sync.mjs sync"
+
+[tasks."version:sync"]
+description = "Write VERSION into every package manifest"
+run = "node scripts/workspace/version-sync.mjs"
+
+[tasks."lint:openbnet-server"]
+dir = "src/openbnet-server"
+run = "cargo clippy --all-targets -- -D warnings"
+env = { CARGO_TARGET_DIR = "../../build/openbnet-server" }
+
+[tasks."test:openbnet-server"]
+dir = "src/openbnet-server"
+run = "cargo test"
+env = { CARGO_TARGET_DIR = "../../build/openbnet-server" }
+
+[tasks."build:openbnet-server"]
+dir = "src/openbnet-server"
+run = "cargo build --release"
+env = { CARGO_TARGET_DIR = "../../build/openbnet-server" }
+
+[tasks."dev:openbnet-server"]
+dir = "src/openbnet-server"
+run = "cargo run"
+env = { CARGO_TARGET_DIR = "../../build/openbnet-server" }
+
+[tasks."lint:openbnet-chat"]
+dir = "src/openbnet-chat"
+run = "pnpm run --if-present lint"
+
+[tasks."test:openbnet-chat"]
+dir = "src/openbnet-chat"
+run = "pnpm run --if-present test"
+
+[tasks."build:openbnet-chat"]
+dir = "src/openbnet-chat"
+run = "pnpm run --if-present build"
+
+[tasks."dev:openbnet-chat"]
+dir = "src/openbnet-chat"
+run = "pnpm run dev"
+
+[tasks.lint]
+depends = ["lint:openbnet-server", "lint:openbnet-chat"]
+
+[tasks.test]
+depends = ["test:openbnet-server", "test:openbnet-chat"]
+
+[tasks.build]
+depends = ["build:openbnet-server", "build:openbnet-chat"]
+
+[tasks.ci]
+description = "Everything CI runs"
+depends = ["doctor", "lint", "test", "build"]
