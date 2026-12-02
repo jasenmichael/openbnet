@@ -6,7 +6,7 @@
 2. In the repo: `mise install` (pinned tools) and `mise run setup` (agent skills).
 3. Check everything: `mise run ci`.
 
-System packages the tests need (Debian/Ubuntu names): `xvfb dbus python3-gi gir1.2-gtk-3.0` for wc2bne-gui. bats,
+System packages the tests need (Debian/Ubuntu names), for wc2bne-gui: `xvfb dbus at-spi2-core python3-gi gir1.2-gtk-3.0 gir1.2-atspi-2.0 librsvg2-common shared-mime-info adwaita-icon-theme` (a desktop install already has them). bats,
 node and rust come from mise. Each package's AGENTS.md lists its own commands; `mise run test:<package>` runs one.
 
 | Task | What it does |

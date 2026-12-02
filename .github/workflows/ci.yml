@@ -21,7 +21,7 @@ jobs:
       - name: System packages for wc2bne-gui's tests (GTK 3, AT-SPI, Xvfb, D-Bus)
         run: |
           sudo apt-get update
-          sudo apt-get install -y --no-install-recommends xvfb dbus at-spi2-core python3-gi gir1.2-gtk-3.0 gir1.2-atspi-2.0
+          sudo apt-get install -y xvfb dbus at-spi2-core python3-gi gir1.2-gtk-3.0 gir1.2-atspi-2.0 librsvg2-common shared-mime-info adwaita-icon-theme
       - uses: jdx/mise-action@v4
       - uses: Swatinem/rust-cache@v2
         with:
