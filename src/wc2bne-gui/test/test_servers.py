@@ -1,3 +1,5 @@
+import os
+
 from test.harness import WindowTest, wait_for
 
 LIST = "1\t1\tone.example\t-3\tOne\n2\t0\ttwo.example\t0\tTwo Server\n"
@@ -9,7 +11,8 @@ class Servers(WindowTest):
         self.answer("gateway list", LIST)
 
     def saved(self):
-        """What the last Save sent."""
+        """What the last Save sent. The command is logged before its input is written, so wait for the input."""
+        wait_for(lambda: os.path.exists(self.path("input-gateway-set")), "the list sent by Save")
         with open(self.path("input-gateway-set"), encoding="utf-8") as f:
             return f.read()
 

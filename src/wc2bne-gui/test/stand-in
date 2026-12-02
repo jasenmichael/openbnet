@@ -23,8 +23,11 @@ def interrupted(*_):
 signal.signal(signal.SIGINT, interrupted)
 data = sys.stdin.read()
 if data:
-    with open(os.path.join(stub, "input-" + "-".join(args[:2])), "w", encoding="utf-8") as f:
+    # Written whole, then renamed, so a test never reads half of it.
+    target = os.path.join(stub, "input-" + "-".join(args[:2]))
+    with open(target + ".part", "w", encoding="utf-8") as f:
         f.write(data)
+    os.replace(target + ".part", target)
 answers = os.path.join(stub, "answers")
 keys = ["-".join(args[:n]) for n in (3, 2, 1)]
 key = next((k for k in keys if os.path.exists(os.path.join(answers, k + ".out"))), None)
