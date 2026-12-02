@@ -50,7 +50,7 @@ None of these need the owner before applying. Each has a default that can be cha
 - [x] T11 [infra] `wc2bne-linux/` → `src/wc2bne-linux/`. References: README.md, GLOSSARY-MAP.md, wc2bne-gui README/AGENTS (siblings, unchanged), `../.vendor` → `../../.vendor` (AGENTS.md:44) — skills: incremental-implementation — verify: cd src/wc2bne-linux && bats test
 - [x] T12 [infra] `wc2bne-gui/` → `src/wc2bne-gui/`. Sibling lookup `../wc2bne-linux/wc2bne` still works — skills: incremental-implementation — verify: cd src/wc2bne-gui && python3 -m test
 - [x] T13 [infra] `openbnet-server/` → `src/openbnet-server/`. References: `../.vendor` (AGENTS.md:5, docs/TESTING.md:28, tests/reference.rs:3), VPS.md update command — skills: incremental-implementation — verify: mise run test:openbnet-server
-- [ ] T14 [infra] `openbnet-chat/` → `src/openbnet-chat/`. References: `../../../openbnet-server/assets/openbnet.toml` (test/integration), docs — skills: incremental-implementation — verify: mise run test:openbnet-chat
+- [x] T14 [infra] `openbnet-chat/` → `src/openbnet-chat/`. References: `../../../openbnet-server/assets/openbnet.toml` (test/integration), docs — skills: incremental-implementation — verify: mise run test:openbnet-chat
 
 ## Phase 4: Tooling
 
