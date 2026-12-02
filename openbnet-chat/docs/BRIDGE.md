@@ -63,7 +63,7 @@ protect the server from those. Two origins are weaker than they look, and the br
 ### Close codes
 
 The bridge tells the browser why it closed: 4000 the server closed the connection (final: the app doesn't reconnect),
-4001 the server is unreachable, 4002 idle, 4003 the client sent too fast, 4004 the client read too slowly. The app
+4001 the server is unreachable or the connection to it broke (a reset or restart), 4002 idle, 4003 the client sent too fast, 4004 the client read too slowly. The app
 retries after 4001–4004 and dropped connections, at most 3 times.
 
 `GET /bridge/health` answers `{"ok":true,"open":N}`.

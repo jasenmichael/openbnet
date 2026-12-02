@@ -12,9 +12,9 @@ import { WebSocketServer, type WebSocket } from 'ws';
 
 /** Close codes the bridge sends, so the browser can tell why. The app retries all but serverClosed. */
 export const CLOSE = {
-  /** The game server closed the connection (a refusal, a kick, a second login). Final. */
+  /** The game server closed the connection cleanly (a refusal, a kick, a second login). Final. */
   serverClosed: 4000,
-  /** The game server could not be reached. */
+  /** The game server could not be reached, or the connection to it broke (a reset, a restart). Clients retry. */
   unreachable: 4001,
   /** No traffic for idleSeconds. */
   idle: 4002,
@@ -63,7 +63,9 @@ export interface Bridge {
 const NAME = /^[A-Za-z0-9_-]{1,32}$/;
 
 /** The key per-address limits count by: an IPv4 address, or an IPv6 /64. */
-export function addressKey(address: string): string {
+export function addressKey(raw: string): string {
+  // A link-local address may carry a zone id (fe80::1%eth0); it names an interface, not a different client.
+  const address = raw.replace(/%.*$/, '');
   const v4 = /^::ffff:(\d+\.\d+\.\d+\.\d+)$/i.exec(address)?.[1];
   if (v4) return v4;
   if (!address.includes(':')) return address;
@@ -195,8 +197,14 @@ export function createBridge(config: BridgeConfig): Bridge {
       });
       if (ws.bufferedAmount > buffered) pause();
     });
-    tcp.on('error', () => end(connected ? CLOSE.serverClosed : CLOSE.unreachable, connected ? 'server error' : 'server unreachable'));
-    tcp.on('close', () => end(connected ? CLOSE.serverClosed : CLOSE.unreachable, connected ? 'server closed' : 'server unreachable'));
+    // Only a clean close from the server (its FIN) is final. A socket error without one (ECONNRESET when PvPGN
+    // restarts) is retryable. Writing after the server's FIN can also fail; that is still the server closing.
+    let finished = false;
+    tcp.on('end', () => (finished = true));
+    const final = (hadError: boolean) => connected && (finished || !hadError);
+    const why = () => (!connected ? 'server unreachable' : finished ? 'server closed' : 'server connection broke');
+    tcp.on('error', () => end(final(true) ? CLOSE.serverClosed : CLOSE.unreachable, why()));
+    tcp.on('close', (hadError) => end(final(hadError) ? CLOSE.serverClosed : CLOSE.unreachable, why()));
     ws.on('message', (data: Buffer | ArrayBuffer | Buffer[]) => {
       const chunk = Array.isArray(data) ? Buffer.concat(data) : Buffer.from(data as ArrayBuffer);
       spent += chunk.length;

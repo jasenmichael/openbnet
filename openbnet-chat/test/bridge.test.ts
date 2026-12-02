@@ -100,10 +100,22 @@ describe('bridge', () => {
     expect(addressKey('192.0.2.7')).toBe('192.0.2.7');
   });
 
+  it('ignores an IPv6 zone id when grouping addresses', () => {
+    expect(addressKey('fe80::1%eth0')).toBe(addressKey('fe80::1'));
+    expect(addressKey('fe80::1%eth0')).toBe('fe80:0:0:0::/64');
+  });
+
   it('closes with 4000 when the server closes', async () => {
     const base = await setup({}, (s) => s.end());
     const { ws } = await open(`${base}/bridge/echo`, 'https://ok.example');
     expect(await closed(ws)).toBe(CLOSE.serverClosed);
+    expect(bridge!.open()).toBe(0);
+  });
+
+  it('closes with 4001, which clients retry, when the connection to the server breaks', async () => {
+    const base = await setup({}, (s) => setTimeout(() => s.resetAndDestroy(), 50));
+    const { ws } = await open(`${base}/bridge/echo`, 'https://ok.example');
+    expect(await closed(ws)).toBe(CLOSE.unreachable);
     expect(bridge!.open()).toBe(0);
   });
 

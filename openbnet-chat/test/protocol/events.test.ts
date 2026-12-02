@@ -11,6 +11,10 @@ describe('clean', () => {
     expect(clean('x‪‫‬‭⁦⁧⁨⁩y')).toBe('xy');
     expect(clean('Ja​ina‌‍‎‏﻿')).toBe('Jaina');
   });
+  it('removes line and paragraph separators and the Arabic and Mongolian invisible marks', () => {
+    expect(clean('a\u2028b\u2029c')).toBe('abc');
+    expect(clean('x\u061cy\u180ez')).toBe('xyz');
+  });
   it('keeps ordinary non-ASCII text', () => {
     expect(clean('café ñ Привет مرحبا 你好')).toBe('café ñ Привет مرحبا 你好');
   });

@@ -18,7 +18,7 @@ import type { WsOptions } from './openbnet-ws.ts';
 
 const encoder = new TextEncoder();
 
-/** The bridge's close codes (bridge/bridge.ts CLOSE). Only 4000, the game server closing, is final. */
+/** The bridge's close codes (bridge/bridge.ts CLOSE). Only 4000, the game server closing cleanly, is final. */
 export const BRIDGE_SERVER_CLOSED = 4000;
 
 export function closeReasonFor(code: number, detail: string, onPurpose: boolean): CloseReason {
