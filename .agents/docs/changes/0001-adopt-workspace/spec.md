@@ -2,7 +2,7 @@
 
 - Change: `0001-adopt-workspace` · Issue: — (local id; the repo had no GitHub issues) · Type: chore
 - Branch: `jasenmichael/workspace-adopt-skill-usage`
-- Status: Approved <!-- Draft → Approved → Built → Shipped -->
+- Status: Built <!-- Draft → Approved → Built → Shipped -->
 - Created: 2026-12-01
 
 ## Summary
@@ -39,11 +39,11 @@ single version.
 
 ## Acceptance criteria
 
-- [ ] R1: `git grep` finds no stale `../openbnet-server`-style paths outside history; each package's tests pass from `src/`.
-- [ ] R2: `.scratch/` and `openbnet-chat/tasks/` are gone; their content is in change folders; the ADRs are numbered.
-- [ ] R3: `build/openbnet-server/release/openbnet` and `build/openbnet-chat/index.html` exist after `mise run build`.
-- [ ] R4: `mise run ci` passes locally and on the PR.
-- [ ] R5: No doc points at a moved path.
+- [x] R1: `git grep` finds no stale `../openbnet-server`-style paths outside history; each package's tests pass from `src/`.
+- [x] R2: `.scratch/` and `openbnet-chat/tasks/` are gone; their content is in change folders; the ADRs are numbered.
+- [x] R3: `build/openbnet-server/release/openbnet` and `build/openbnet-chat/index.html` exist after `mise run build`.
+- [x] R4: `mise run ci` passes locally and on the PR.
+- [x] R5: No doc points at a moved path.
 
 ## Design notes
 

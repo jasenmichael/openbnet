@@ -2,19 +2,19 @@
 
 Updated: 2026-12-01
 Branch: `jasenmichael/workspace-adopt-skill-usage`
-PR: none
+PR: see the PR for this branch (chore: adopt workspace layout)
 
 ## Now
-- Open task: T15 (phase 4, tooling)
-- Done this session: openbnet-chat added; phase 1 (T1–T3); phase 2 (T4–T10): AGENTS.md, change folders 0002 (archived) and 0003, ADRs 0003–0026, docs/agents, README, SPEC, ROADMAP, CHANGELOG, docs/
-- Works: all four packages build and pass tests at their old paths
-- Broken / unknown: doctor reports root.unexpected for the four package folders and .scratch until phases 2–3
-- Tree: clean after the phase 1 commit
+- Open task: none. All tasks T1–T19 are done; the PR waits for the owner's review and merge
+- Done: openbnet-chat v1 added, with the review fixes and follow-ups; phases 1–4; doctor clean; `mise run ci` green locally (wc2bne-linux 105 bats, wc2bne-gui 71, openbnet-server all suites + clippy + fmt + release build + docker build, openbnet-chat 90 unit + 53 e2e + lint + build)
+- Works: every package from `src/<package>/`, build output in `build/<package>/`
+- Broken / unknown: GitHub CI runs for the first time on this PR
+- Tree: clean
 
 ## Next
-1. Phase 2: AGENTS.md, move .scratch and openbnet-chat/tasks into change folders, ADRs, docs
-2. Phase 3: move packages to src/, one commit each, tests after each
+1. Owner merges. Then, in the main checkout: remove the untracked `openbnet-chat/` before pulling; afterwards move git-ignored `wc2bne-linux/data` → `src/wc2bne-linux/data` and `openbnet-server/data` → `src/openbnet-server/data`, and re-add wc2bne-gui's menu entry
+2. After merge: set ADR 0026 to Accepted, spec to Shipped, archive this change
 3. Blockers or human decisions: none
 
 ## Do not redo
-- The audit: plan.md is the report
+- The audit: plan.md is the report. The ADR split of wc2bne-linux's DECISIONS.md (index kept)

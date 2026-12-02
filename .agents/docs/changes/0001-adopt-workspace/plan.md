@@ -97,4 +97,4 @@ None (no open PRs).
 
 ## Close-out
 
-- [ ] T19 [docs] Mark the spec Built, update status.md, open the PR — skills: workspace-changes, workspace-git — verify: mise run ci
+- [x] T19 [docs] Mark the spec Built, update status.md, open the PR — skills: workspace-changes, workspace-git — verify: mise run ci
