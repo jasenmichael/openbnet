@@ -1,0 +1,111 @@
+# Tool versions and the task contract for this repo. CI runs `mise run ci`.
+# Pin exact versions with `mise use --pin <tool>@<version>`; packages may add their own mise.toml.
+#
+# Not managed here: wc2bne-gui runs on the system python3, because PyGObject and GTK 3 come from the distro
+# (python3-gi gir1.2-gtk-3.0 gir1.2-atspi-2.0), and its tests need xvfb-run and dbus-run-session.
+
+[tools]
+node = "lts"
+rust = "stable"
+bats = "latest"
+
+[tasks.doctor]
+description = "Check the repo against the workspace layout"
+run = "node scripts/workspace/doctor.mjs"
+
+[tasks.setup]
+description = "Install and link this project's agent skills"
+run = "node scripts/workspace/skills-sync.mjs sync"
+
+[tasks."version:sync"]
+description = "Write VERSION into every package manifest"
+run = "node scripts/workspace/version-sync.mjs"
+
+# ---------- wc2bne-linux (bash) ----------
+
+[tasks."lint:wc2bne-linux"]
+dir = "src/wc2bne-linux"
+run = "bash -n wc2bne lib/*.sh"
+
+[tasks."test:wc2bne-linux"]
+dir = "src/wc2bne-linux"
+run = "bats test"
+
+# ---------- wc2bne-gui (python + GTK 3, system python) ----------
+
+[tasks."lint:wc2bne-gui"]
+dir = "src/wc2bne-gui"
+run = "/usr/bin/python3 -m compileall -q wc2bne_gui test"
+
+[tasks."test:wc2bne-gui"]
+dir = "src/wc2bne-gui"
+run = "/usr/bin/python3 -m test"
+
+# ---------- openbnet-server (rust) ----------
+# src/openbnet-server/.cargo/config.toml sends output to build/openbnet-server/.
+
+[tasks."lint:openbnet-server"]
+dir = "src/openbnet-server"
+run = ["cargo fmt --check", "cargo clippy --all-targets -- -D warnings"]
+
+[tasks."test:openbnet-server"]
+dir = "src/openbnet-server"
+run = "cargo test"
+
+[tasks."build:openbnet-server"]
+dir = "src/openbnet-server"
+run = "cargo build --release"
+
+[tasks."dev:openbnet-server"]
+dir = "src/openbnet-server"
+run = "cargo run -- serve"
+
+# ---------- openbnet-chat (TypeScript + Vite, npm) ----------
+# vite writes the site to build/openbnet-chat/.
+
+[tasks."deps:openbnet-chat"]
+dir = "src/openbnet-chat"
+run = "npm ci --no-audit --no-fund"
+sources = ["package.json", "package-lock.json"]
+outputs = ["node_modules/.package-lock.json"]
+
+[tasks."lint:openbnet-chat"]
+dir = "src/openbnet-chat"
+depends = ["deps:openbnet-chat"]
+run = "npm run lint"
+
+[tasks."test:openbnet-chat"]
+dir = "src/openbnet-chat"
+depends = ["deps:openbnet-chat"]
+run = "npm test"
+
+[tasks."e2e:openbnet-chat"]
+description = "Playwright, desktop and phone (needs `npx playwright install chromium` once)"
+dir = "src/openbnet-chat"
+depends = ["deps:openbnet-chat"]
+run = "npm run e2e"
+
+[tasks."build:openbnet-chat"]
+dir = "src/openbnet-chat"
+depends = ["deps:openbnet-chat"]
+run = "npm run build"
+
+[tasks."dev:openbnet-chat"]
+dir = "src/openbnet-chat"
+depends = ["deps:openbnet-chat"]
+run = "npm run dev"
+
+# ---------- groups ----------
+
+[tasks.lint]
+depends = ["lint:wc2bne-linux", "lint:wc2bne-gui", "lint:openbnet-server", "lint:openbnet-chat"]
+
+[tasks.test]
+depends = ["test:wc2bne-linux", "test:wc2bne-gui", "test:openbnet-server", "test:openbnet-chat"]
+
+[tasks.build]
+depends = ["build:openbnet-server", "build:openbnet-chat"]
+
+[tasks.ci]
+description = "Everything CI runs"
+depends = ["doctor", "lint", "test", "build"]

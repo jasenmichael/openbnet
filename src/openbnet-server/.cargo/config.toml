@@ -1,0 +1,4 @@
+# Build output goes to the repo's build/openbnet-server/ (workspace layout), whether cargo runs here or through mise.
+# The Dockerfile doesn't copy this file, so container builds keep /src/target.
+[build]
+target-dir = "../../build/openbnet-server"

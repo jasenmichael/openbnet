@@ -1,0 +1,27 @@
+# The openbnet-chat bridge (docs/BRIDGE.md). Copy to /etc/systemd/system/, then:
+#   systemctl daemon-reload && systemctl enable --now openbnet-chat-bridge
+[Unit]
+Description=openbnet-chat bridge (WebSocket to PvPGN bot chat)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=openbnet-chat
+WorkingDirectory=/opt/openbnet-chat
+ExecStart=/usr/bin/node bridge/bridge.ts /etc/openbnet-chat/bridge.json
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6
+LockPersonality=true
+MemoryDenyWriteExecute=false
+
+[Install]
+WantedBy=multi-user.target

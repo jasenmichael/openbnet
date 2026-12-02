@@ -1,0 +1,24 @@
+[
+  {
+    "id": "local",
+    "name": "Local",
+    "kind": "openbnet",
+    "url": "/ws",
+    "games": [
+      { "product": "W2BN", "name": "Warcraft II BNE", "channel": "War2BNE" },
+      { "product": "STAR", "name": "StarCraft", "channel": "StarCraft" },
+      { "product": "SEXP", "name": "Brood War", "channel": "Brood War" },
+      { "product": "DRTL", "name": "Diablo", "channel": "Diablo Retail" },
+      { "product": "CHAT", "name": "Chat", "channel": "Chat" }
+    ]
+  },
+  {
+    "id": "war2ru",
+    "name": "war2.ru (PvPGN)",
+    "kind": "pvpgn-bot",
+    "url": "wss://bridge.example.org/bridge/war2ru",
+    "enabled": false,
+    "note": "Needs a bridge run or approved by the server's operator, and bot access for your account. See docs/BRIDGE.md.",
+    "games": [{ "product": "W2BN", "name": "Warcraft II BNE", "channel": "War2BNE" }]
+  }
+]

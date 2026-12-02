@@ -1,0 +1,90 @@
+/* plain: system fonts, high contrast, no textures. The accessibility fallback. */
+[data-theme='plain'] {
+  color-scheme: light;
+  --font-ui: 16px/1.5 system-ui, sans-serif;
+  --font-text: 1rem/1.5 system-ui, sans-serif;
+  --font-chat: 1rem/1.4 ui-monospace, 'DejaVu Sans Mono', monospace;
+  --font-input: 1.05rem/1.3 system-ui, sans-serif;
+  --font-label: bold 1.05rem/1.3 system-ui, sans-serif;
+  --font-button: bold 1rem/1.2 system-ui, sans-serif;
+  --font-title: bold 1.4rem/1.2 system-ui, sans-serif;
+  --font-row: 1.1rem/1.3 system-ui, sans-serif;
+  --font-carved: bold 1.2rem/1.3 system-ui, sans-serif;
+  --font-carved-small: 0.9rem/1.4 system-ui, sans-serif;
+  --font-badge: bold 0.7rem/1.3 system-ui, sans-serif;
+
+  --text: #000;
+  --text-muted: #333;
+  --title: #000;
+  --title-shadow: none;
+  --logo: #000;
+  --logo-shadow: none;
+  --focus: #0050c8;
+  --gold: #000;
+  --gold-dark: #555;
+  --scrim: rgba(0, 0, 0, 0.5);
+  --select-bg: #d6e4ff;
+
+  --page-bg: #fff;
+  --stone-bg: #fff;
+  --panel-bg: #fff;
+  --panel-dark: #eee;
+  --banner-bg: #f2f2f2;
+  --scroll-bg: transparent;
+  --scroll-shadow: none;
+
+  --frame-width: 2px;
+  --frame-image: none;
+  --frame-shadow: none;
+
+  --inset-bg: #fff;
+  --inset-border: #000;
+  --inset-border-light: #000;
+  --inset-shadow: none;
+
+  --btn-bg: #f0f0f0;
+  --btn-text: #000;
+  --btn-text-shadow: none;
+  --button-frame: none;
+  --btn-shadow: none;
+  --btn-shadow-pressed: inset 0 0 0 2px #000;
+  --btn-disabled-bg: #ddd;
+  --btn-disabled-text: #555;
+  --btn-red-bg: #f0f0f0;
+  --button-red-frame: none;
+
+  --parchment-bg: #fff;
+  --parchment-ink: #000;
+  --carved: #000;
+  --carved-shadow: none;
+  --row-bg: #fff;
+  --row-line: #888;
+  --row-frame: #000;
+  --row-text: #000;
+  --row-text-selected: #000;
+  --row-selected: #0050c8;
+
+  --profile-bar: #e6e6e6;
+
+  --msg-text: #000;
+  --msg-name: #7a3d00;
+  --msg-self: #00607a;
+  --msg-whisper: #5a2a8a;
+  --msg-whisper-out: #444;
+  --msg-channel: #006b00;
+  --msg-info: #5c4b00;
+  --msg-error: #b00000;
+
+  --badge-text: #fff;
+  --badge-bg: #444;
+  --badge-border: #000;
+  --badge-admin: #1d2fb8;
+  --badge-op: #000;
+  --badge-op-text: #fff;
+  --badge-w2bn: #8a1f0c;
+  --badge-star: #1a4f88;
+  --badge-chat: #1f5a4f;
+}
+[data-theme='plain'] .row:has(input:checked) {
+  background: var(--select-bg);
+}

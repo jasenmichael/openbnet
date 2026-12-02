@@ -1,1 +1,5 @@
 .vendor
+
+# Build output and local data (see AGENTS.md → Layout)
+/build/
+/data/

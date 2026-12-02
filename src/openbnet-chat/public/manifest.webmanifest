@@ -1,0 +1,11 @@
+{
+  "name": "openbnet chat",
+  "short_name": "openbnet",
+  "description": "Chat on openbnet and PvPGN Battle.net servers",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0d10",
+  "theme_color": "#0f2147",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
