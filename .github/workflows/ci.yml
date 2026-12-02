@@ -15,7 +15,9 @@ concurrency:
 jobs:
   ci:
     name: mise run ci
-    runs-on: ubuntu-latest
+    # 24.04 matches the desktop wc2bne-gui is tested on (Pop!_OS 24.04). Newer images load GTK's SVG theme assets
+    # through glycin's bubblewrap sandbox, which the runner's user-namespace restrictions block.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
       - name: System packages for wc2bne-gui's tests (GTK 3, AT-SPI, Xvfb, D-Bus)
