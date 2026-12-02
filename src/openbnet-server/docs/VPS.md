@@ -22,7 +22,7 @@ sudo apt update && sudo apt install -y build-essential git curl
 curl -sSf https://sh.rustup.rs | sh -s -- -y
 . "$HOME/.cargo/env"
 git clone https://github.com/jasenmichael/openbnet.git
-cd openbnet/openbnet-server
+cd openbnet/src/openbnet-server
 cargo build --release
 sudo install target/release/openbnet /usr/local/bin/
 ```
@@ -62,7 +62,7 @@ sudo ufw enable
 | See the log | `journalctl -u openbnet -f` |
 | Apply changed settings | `sudo systemctl reload openbnet`. Settings are in `/var/lib/openbnet/openbnet.toml` |
 | Restart | `sudo systemctl restart openbnet` |
-| Update | `cd ~/openbnet && git pull && cd openbnet-server && cargo build --release && sudo install target/release/openbnet /usr/local/bin/ && sudo systemctl restart openbnet` |
+| Update | `cd ~/openbnet && git pull && cd src/openbnet-server && cargo build --release && sudo install target/release/openbnet /usr/local/bin/ && sudo systemctl restart openbnet` |
 | Back up | `sudo systemctl stop openbnet && sudo tar czf openbnet-backup.tgz -C /var/lib openbnet && sudo systemctl start openbnet` |
 
 ## With Docker
@@ -72,7 +72,7 @@ sudo ufw enable
 ```sh
 curl -fsSL https://get.docker.com | sudo sh
 git clone https://github.com/jasenmichael/openbnet.git
-cd openbnet/openbnet-server
+cd openbnet/src/openbnet-server
 ```
 
 **2. Build it.** About 3 minutes with 2 CPUs, longer with 1. The container runs as your user, so it can write to `data/`:
@@ -98,7 +98,7 @@ sudo ufw allow 6112
 sudo ufw enable
 ```
 
-| To | Run, in `openbnet/openbnet-server` |
+| To | Run, in `openbnet/src/openbnet-server` |
 |---|---|
 | Make an account | `sudo docker compose exec openbnet openbnet create-account NAME` |
 | See the log | `sudo docker compose logs -f` |

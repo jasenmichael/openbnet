@@ -25,7 +25,7 @@ The program is called `openbnet`.
 
 ```sh
 git clone https://github.com/jasenmichael/openbnet.git
-cd openbnet/openbnet-server
+cd openbnet/src/openbnet-server
 cargo build --release
 ./target/release/openbnet setup      # who plays, and where; optional
 ./target/release/openbnet serve

@@ -1,6 +1,6 @@
 //! Compares replies with a real PvPGN, the reference server. See docs/TESTING.md for how to start one.
 //!
-//! OPENBNET_REF=172.31.78.2:6112 OPENBNET_FILES=../.vendor/pvpgn-server/files cargo test --test reference -- --ignored
+//! OPENBNET_REF=172.31.78.2:6112 OPENBNET_FILES=../../.vendor/pvpgn-server/files cargo test --test reference -- --ignored
 
 mod common;
 

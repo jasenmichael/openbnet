@@ -2,7 +2,7 @@
 
 Instructions for coding agents working on openbnet-server. The crate and the program are called `openbnet`. Paths are relative to this directory.
 
-A Rust server that real Blizzard games connect to, based on PvPGN (`../.vendor/pvpgn-server`, read-only).
+A Rust server that real Blizzard games connect to, based on PvPGN (`../../.vendor/pvpgn-server`, read-only).
 No PHP, Lua or Westwood protocols. Terms are in [GLOSSARY.md](GLOSSARY.md), decisions in [`.agents/docs/adrs/`](../../.agents/docs/adrs/) (`NNNN-openbnet-server-*`),
 what comes next in [docs/ROADMAP.md](docs/ROADMAP.md). For people running a server:
 [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

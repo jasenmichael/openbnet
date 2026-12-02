@@ -25,7 +25,7 @@ docker run -d --rm --name openbnet-ref --network openbnet-ref --ip 172.31.78.2 -
   sed -i "s/botlogin\"=\"false/botlogin\"=\"true/" bnetd_default_user.plain &&
   : > bnissue.txt && : > topics.conf && rm -f i18n/*/bnmotd.txt i18n/bnmotd.txt
   exec /opt/pvpgn/sbin/bnetd -f'
-OPENBNET_REF=172.31.78.2:6112 OPENBNET_FILES=../.vendor/pvpgn-server/files \
+OPENBNET_REF=172.31.78.2:6112 OPENBNET_FILES=../../.vendor/pvpgn-server/files \
   cargo test --test reference -- --ignored
 ```
 
