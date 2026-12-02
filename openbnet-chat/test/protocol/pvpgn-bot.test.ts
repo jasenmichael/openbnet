@@ -122,3 +122,38 @@ describe('PvpgnBotTransport through the bridge', () => {
     expect(reasons[0]?.kind).toBe('server');
   });
 });
+
+describe('bridge close codes and input checks', () => {
+  it('only a real server close is final', async () => {
+    const { closeReasonFor } = await import('../../src/protocol/pvpgn-bot.ts');
+    expect(closeReasonFor(4000, 'server closed', false).kind).toBe('server');
+    for (const code of [4001, 4002, 4003, 4004, 1006, 1011, 1000])
+      expect(closeReasonFor(code, '', false).kind, String(code)).toBe('network');
+    expect(closeReasonFor(4000, '', true).kind).toBe('clean');
+  });
+
+  it('refuses a password or name with line breaks or control characters, or over 64 bytes', async () => {
+    const t = new PvpgnBotTransport(url);
+    await t.connect();
+    await expect(t.login('Jaina', 'secret\r\n/join x')).rejects.toEqual(new ChatError('bad_input'));
+    await expect(t.login('Jaina', 'x'.repeat(65))).rejects.toEqual(new ChatError('bad_input'));
+    await expect(t.login('Ja\u0000ina', 'secret')).rejects.toEqual(new ChatError('bad_input'));
+    expect(await t.login('Jaina', 'secret')).toBe('Jaina');
+    t.close();
+  });
+
+  it('a server-side close mid-connect is final, not unreachable', async () => {
+    const quick = (await import('node:net')).default.createServer((s) => s.end());
+    const port = await listen(quick);
+    const b = createBridge({ origins: ['*'], targets: { q: `127.0.0.1:${port}` }, log: false });
+    const u = `ws://127.0.0.1:${await listen(b.server)}/bridge/q`;
+    const t = new PvpgnBotTransport(u);
+    await expect(t.connect()).rejects.toMatchObject({ code: 'server_closed' });
+    const dead = createBridge({ origins: ['*'], targets: { d: '127.0.0.1:1' }, log: false });
+    const t2 = new PvpgnBotTransport(`ws://127.0.0.1:${await listen(dead.server)}/bridge/d`);
+    await expect(t2.connect()).rejects.toMatchObject({ code: 'unreachable' });
+    await b.close();
+    await dead.close();
+    await close(quick);
+  });
+});

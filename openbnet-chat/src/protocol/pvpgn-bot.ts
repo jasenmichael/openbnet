@@ -6,6 +6,7 @@ import { decode, LineSplitter } from './lines.ts';
 import {
   ChatError,
   isCommand,
+  isPlainCredential,
   Listeners,
   MAX_CHANNEL_BYTES,
   oneLine,
@@ -16,6 +17,16 @@ import {
 import type { WsOptions } from './openbnet-ws.ts';
 
 const encoder = new TextEncoder();
+
+/** The bridge's close codes (bridge/bridge.ts CLOSE). Only 4000, the game server closing, is final. */
+export const BRIDGE_SERVER_CLOSED = 4000;
+
+export function closeReasonFor(code: number, detail: string, onPurpose: boolean): CloseReason {
+  if (onPurpose) return { kind: 'clean', code };
+  if (code === BRIDGE_SERVER_CLOSED) return { kind: 'server', code, detail };
+  // Unreachable (4001), idle (4002), flood (4003), slow (4004), a dropped socket (1006) or a bridge restart: retry.
+  return { kind: 'network', code, detail };
+}
 
 export class PvpgnBotTransport implements Transport {
   readonly kind = 'pvpgn-bot' as const;
@@ -73,12 +84,12 @@ export class PvpgnBotTransport implements Transport {
       socket.onmessage = (message) => this.receive(message.data);
       socket.onclose = (close) => {
         this.state = 'closed';
-        const reason: CloseReason = this.closedOnPurpose
-          ? { kind: 'clean', code: close.code }
-          : close.code === 1000 || close.code === 1011
-            ? { kind: 'server', code: close.code, detail: close.reason }
-            : { kind: 'network', code: close.code };
-        settle(new ChatError('unreachable', close.reason || 'Could not reach the server through the bridge.'));
+        const reason = closeReasonFor(close.code, close.reason, this.closedOnPurpose);
+        settle(
+          reason.kind === 'server'
+            ? new ChatError('server_closed', 'The server closed the connection.')
+            : new ChatError('unreachable', close.reason || 'Could not reach the server through the bridge.'),
+        );
         this.loginLines.emit({ ok: false, error: new ChatError('closed') });
         this.closes.emit(reason);
       };
@@ -86,6 +97,8 @@ export class PvpgnBotTransport implements Transport {
   }
 
   login(name: string, password: string): Promise<string> {
+    if (!isPlainCredential(name) || !isPlainCredential(password) || name === '')
+      return Promise.reject(new ChatError('bad_input'));
     if (!this.socket || this.state !== 'connected' || !this.atUsername) return Promise.reject(new ChatError('closed'));
     this.state = 'authenticating';
     this.atUsername = false;
@@ -108,7 +121,7 @@ export class PvpgnBotTransport implements Transport {
           reject(result.error);
         }
       };
-      this.sendLine(oneLine(name, 64));
+      this.sendLine(name);
     });
   }
 

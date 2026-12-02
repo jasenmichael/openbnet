@@ -597,6 +597,12 @@ select.inset {
   gap: 12px;
   min-height: 0;
 }
+bdi,
+.user-name,
+.channel-title,
+.topbar-title {
+  unicode-bidi: isolate;
+}
 .channel-title {
   font: var(--font-text);
   font-size: 1.1rem;

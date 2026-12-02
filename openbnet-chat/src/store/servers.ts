@@ -63,6 +63,26 @@ export function socketUrl(url: string, pageUrl: string): string {
   return resolved.toString();
 }
 
+const THIS_MACHINE = new Set(['localhost', '127.0.0.1', '[::1]']);
+
+/** True when the gateway's socket is unencrypted (ws://) and leaves this machine: passwords would be readable. */
+export function isCleartext(url: string, pageUrl: string): boolean {
+  try {
+    const resolved = new URL(socketUrl(url, pageUrl));
+    return resolved.protocol === 'ws:' && !THIS_MACHINE.has(resolved.hostname);
+  } catch {
+    return false;
+  }
+}
+
+/** An id for a new user gateway that no other gateway has. */
+export function uniqueId(name: string, taken: Iterable<string>): string {
+  const used = new Set(taken);
+  const base = `user-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'gateway'}`;
+  if (!used.has(base)) return base;
+  for (let n = 2; ; n++) if (!used.has(`${base}-${n}`)) return `${base}-${n}`;
+}
+
 function text(value: unknown, max: number): string | undefined {
   return typeof value === 'string' && value.trim() !== '' ? value.trim().slice(0, max) : undefined;
 }
@@ -86,8 +106,10 @@ export function checkGateway(input: unknown, pageUrl: string, source: Gateway['s
   }
   if (!url || !resolved || !['ws:', 'wss:'].includes(resolved.protocol))
     errors.push('The address must be a WebSocket URL, such as wss://example.org/ws or /ws.');
-  else if (resolved.protocol === 'ws:' && new URL(pageUrl).protocol === 'https:' && resolved.hostname !== 'localhost')
-    warnings.push('This page is https, so the browser will block a ws:// address. Use wss://.');
+  else if (isCleartext(url, pageUrl)) {
+    warnings.push('Unencrypted (ws://): your password and chat cross the network where anyone on the way can read them. Use wss://.');
+    if (new URL(pageUrl).protocol === 'https:') warnings.push('This page is https, so the browser will block a ws:// address.');
+  }
   const games: Game[] = [];
   if (Array.isArray(raw.games))
     for (const g of raw.games as Record<string, unknown>[]) {
@@ -159,8 +181,17 @@ export function saveUserGateways(gateways: Gateway[]): void {
   );
 }
 
-/** Operator gateways first, then the player's. A player's gateway with the same id replaces the operator's. */
+function firstOfEachId(list: Gateway[]): Gateway[] {
+  const seen = new Set<string>();
+  return list.filter((g) => !seen.has(g.id) && Boolean(seen.add(g.id)));
+}
+
+/**
+ * Operator gateways first, then the player's. Within each list the first of an id wins. A player's gateway with an
+ * operator's id replaces it; saved passwords are keyed by URL too (credentials.ts), so they don't carry over.
+ */
 export function mergeGateways(operator: Gateway[], user: Gateway[]): Gateway[] {
-  const ids = new Set(user.map((g) => g.id));
-  return [...operator.filter((g) => !ids.has(g.id)), ...user];
+  const mine = firstOfEachId(user);
+  const ids = new Set(mine.map((g) => g.id));
+  return [...firstOfEachId(operator).filter((g) => !ids.has(g.id)), ...mine];
 }

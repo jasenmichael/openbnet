@@ -10,13 +10,15 @@ npx cap sync android
 npx cap open android         # or: cd android && ./gradlew assembleDebug
 ```
 
-`capacitor.config.json` sets `webDir: dist` and the app id `org.openbnet.chat`.
+`capacitor.config.json` sets `webDir: dist`, the app id `org.openbnet.chat`, and `server.hostname: chat.openbnet.app`,
+so the app's origin is `https://chat.openbnet.app` instead of the `https://localhost` every Capacitor app shares.
 
 ## What differs inside the app
 
-- The page's origin is `https://localhost`, so the "Local" gateway (`/ws`) means nothing there. Ship a `servers.json`
-  with absolute `wss://` URLs in the app build, and allow `https://localhost` in the bridge's `origins`.
-- openbnet's HTTP API (New Account, Change Password, the channel list) needs CORS for `https://localhost` (S2).
+- The page's origin is `https://chat.openbnet.app` (served from inside the app), so the "Local" gateway (`/ws`) means
+  nothing there. Ship a `servers.json` with absolute `wss://` URLs in the app build, and allow
+  `https://chat.openbnet.app` in the bridge's `origins`. Any program can claim that origin; see BRIDGE.md.
+- openbnet's HTTP API (New Account, Change Password, the channel list) needs CORS for `https://chat.openbnet.app` (S2).
 - Android stops sockets in the background. The app already reconnects when it comes back (online and visibility
   events), at most 3 times, and never after a server-side close.
 - The service worker isn't registered inside the app.

@@ -126,6 +126,17 @@ describe('ChatSession', () => {
     expect(session.status).toMatchObject({ phase: 'ended', canRetry: false });
   });
 
+  it('a server close while reconnecting is final, and forgets the password', async () => {
+    await chatting();
+    next = (t) => (t.connectResult = new ChatError('server_closed'));
+    made[0]!.drop('network');
+    await vi.advanceTimersByTimeAsync(5 * 60_000);
+    expect(made).toHaveLength(2);
+    expect(session.status).toMatchObject({ phase: 'ended', canRetry: false });
+    session.retry();
+    expect(session.status.phase).toBe('ended');
+  });
+
   it('logout closes the socket, forgets the password and stops all timers', async () => {
     await chatting();
     made[0]!.drop('network');

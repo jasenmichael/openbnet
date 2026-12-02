@@ -64,7 +64,11 @@ export const Flags = {
   squelched: 0x20,
 } as const;
 
-/** Removes control characters, so server text can't break lines or drive anything. */
+/**
+ * Removes characters that are invisible or change how text around them reads: C0 and C1 controls, bidi overrides
+ * and isolates (U+202A–202E, U+2066–2069), zero-width and direction marks (U+200B–200F) and U+FEFF. So server text
+ * can't break lines, hide characters in a name, or reorder what follows it.
+ */
 export function clean(text: string): string {
-  return text.replace(/[\u0000-\u001f\u007f]/g, '');
+  return text.replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u202a-\u202e\u2066-\u2069\ufeff]/g, '');
 }

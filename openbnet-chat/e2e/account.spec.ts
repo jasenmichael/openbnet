@@ -46,7 +46,7 @@ test('saved password is opt-in, per browser', async ({ page }) => {
   await page.locator('#login-ok').click();
   await expect(page.locator('#chat-input')).toBeVisible();
   const stored = await page.evaluate(() => localStorage.getItem('openbnet-chat:password:local:arthas'));
-  expect(stored).toBe('"lich"');
+  expect(JSON.parse(stored ?? 'null')).toMatchObject({ password: 'lich', url: expect.stringMatching(/^ws:\/\/127\.0\.0\.1:\d+\/ws$/) });
   await page.reload();
   await page.locator('#connect').click();
   await expect(page.locator('input[name=password]')).toHaveValue('lich');

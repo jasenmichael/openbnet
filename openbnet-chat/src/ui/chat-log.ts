@@ -3,18 +3,20 @@ import type { ChatState, LogLine } from '../store/chat.ts';
 import { h } from './dom.ts';
 
 export function renderLine(line: LogLine): HTMLElement {
-  const name = (text: string) => h('span', { class: 'msg-name' }, text);
-  const body = (text: string) => h('span', { class: 'msg-text' }, text);
+  // Names are isolated (<bdi>), so a right-to-left name can't reorder the brackets or the text after it.
+  const who = (before: string, after: string) =>
+    h('span', { class: 'msg-name' }, before, h('bdi', null, line.name ?? ''), after);
+  const body = (text: string) => h('bdi', { class: 'msg-text' }, text);
   switch (line.kind) {
     case 'talk':
     case 'self':
-      return h('div', { class: ['msg', `msg-${line.kind === 'self' ? 'self' : 'talk'}`] }, name(`<${line.name}>`), ' ', body(line.text));
+      return h('div', { class: ['msg', `msg-${line.kind === 'self' ? 'self' : 'talk'}`] }, who('<', '>'), ' ', body(line.text));
     case 'emote':
-      return h('div', { class: 'msg msg-emote' }, `<${line.name} ${line.text}>`);
+      return h('div', { class: 'msg msg-emote' }, '<', h('bdi', null, line.name ?? ''), ' ', body(line.text), '>');
     case 'whisper-in':
-      return h('div', { class: 'msg msg-whisper-in' }, name(`<From: ${line.name}>`), ' ', body(line.text));
+      return h('div', { class: 'msg msg-whisper-in' }, who('<From: ', '>'), ' ', body(line.text));
     case 'whisper-out':
-      return h('div', { class: 'msg msg-whisper-out' }, name(`<To: ${line.name}>`), ' ', body(line.text));
+      return h('div', { class: 'msg msg-whisper-out' }, who('<To: ', '>'), ' ', body(line.text));
     case 'broadcast':
       return h('div', { class: 'msg msg-broadcast' }, `Broadcast: ${line.text}`);
     case 'channel':

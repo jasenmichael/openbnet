@@ -83,7 +83,7 @@ export function chatScreen(app: App): { element: HTMLElement; cleanup: () => voi
               },
             },
             badge(user),
-            h('span', { class: 'user-name' }, user.name),
+            h('bdi', { class: 'user-name' }, user.name),
           ),
         ),
       ),

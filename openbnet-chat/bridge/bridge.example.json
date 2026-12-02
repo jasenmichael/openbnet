@@ -1,7 +1,7 @@
 {
   "listen": "127.0.0.1:6190",
   "path": "/bridge/",
-  "origins": ["https://chat.example.org", "https://localhost"],
+  "origins": ["https://chat.example.org", "https://chat.openbnet.app"],
   "targets": {
     "local-pvpgn": "127.0.0.1:6112"
   },

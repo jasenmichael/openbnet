@@ -175,7 +175,7 @@ channel bots registered in-game, not for players. It wasn't checked whether it s
    - Later, a PWA manifest and a service worker for the app shell (never for traffic).
    - **Android (decided 2026-12-01): Capacitor**, with `webDir: dist`, so the phone app is the same web build. It is the
      most direct way to reuse plain web code (Cordova is older; Tauri mobile is less mature). Inside Capacitor the page
-     origin is `https://localhost`, so same-origin gateways need absolute URLs there; `servers.json` handles it. Later,
+     origin is `https://chat.openbnet.app` (its `server.hostname`; the default `https://localhost` is shared by every Capacitor app), so same-origin gateways need absolute URLs there; `servers.json` handles it. Later,
      a native TCP plugin (a `Transport` that talks to PvPGN directly) could drop the bridge on Android.
 
 8. **Rendering is safe by construction.** Chat text only goes in through `textContent` (the `h()` helper), never HTML. A

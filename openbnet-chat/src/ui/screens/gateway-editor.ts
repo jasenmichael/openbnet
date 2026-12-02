@@ -2,7 +2,8 @@
 import type { App } from '../app.ts';
 import { h } from '../dom.ts';
 import { button, errorLine, field, input, modal } from '../widgets.ts';
-import { checkGateway, saveUserGateways, userGateways, type Gateway } from '../../store/servers.ts';
+import { checkGateway, saveUserGateways, socketUrl, uniqueId, userGateways, type Gateway } from '../../store/servers.ts';
+import { forgetAllPasswords } from '../../store/credentials.ts';
 
 export function gatewayEditor(app: App, done: () => void): void {
   const mine = userGateways(location.href);
@@ -17,6 +18,7 @@ export function gatewayEditor(app: App, done: () => void): void {
               h('span', null, `${g.name} — ${g.kind === 'pvpgn-bot' ? 'PvPGN' : 'openbnet'} — ${g.url}`),
               button('Edit', () => form(g, i), { class: 'small' }),
               button('Remove', () => {
+                forgetAllPasswords(g.id);
                 mine.splice(i, 1);
                 saveUserGateways(mine);
                 render();
@@ -48,11 +50,12 @@ export function gatewayEditor(app: App, done: () => void): void {
     channel.input.value = existing?.games[0]?.channel ?? '';
     kind.value = existing?.kind ?? 'openbnet';
     const error = errorLine();
-    const warn = h('p', { class: 'notice' });
+    const warn = h('p', { class: 'notice', attrs: { role: 'status' } });
+    let warned = '';
     const saveIt = () => {
       const checked = checkGateway(
         {
-          id: existing?.id,
+          id: existing?.id ?? uniqueId(name.input.value, [...app.gateways, ...mine].map((g) => g.id)),
           name: name.input.value,
           url: url.input.value,
           kind: kind.value,
@@ -67,10 +70,15 @@ export function gatewayEditor(app: App, done: () => void): void {
         error.textContent = checked.errors.join(' ');
         return;
       }
-      if (checked.warnings.length && warn.textContent !== checked.warnings.join(' ')) {
-        warn.textContent = `${checked.warnings.join(' ')} Press Save again to keep it anyway.`;
+      const warning = checked.warnings.join(' ');
+      if (warning && warned !== warning) {
+        warned = warning;
+        warn.textContent = `${warning} Press Save again to keep it anyway.`;
         return;
       }
+      // A new address must not receive passwords saved for the old one.
+      if (existing && socketUrl(existing.url, location.href) !== socketUrl(checked.gateway.url, location.href))
+        forgetAllPasswords(existing.id);
       if (index >= 0) mine[index] = checked.gateway;
       else mine.push(checked.gateway);
       saveUserGateways(mine);

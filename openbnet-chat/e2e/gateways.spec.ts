@@ -18,3 +18,16 @@ test('add a gateway; bad addresses are refused; it is remembered', async ({ page
   await page.reload();
   await expect(page.getByRole('radio', { name: 'My PvPGN' })).toBeChecked();
 });
+
+test('an unencrypted ws:// gateway warns before saving', async ({ page }) => {
+  await page.goto('./');
+  await page.locator('#edit-gateways').click();
+  await page.locator('#add-gateway').click();
+  await page.locator('#gw-name').fill('Plain');
+  await page.locator('#gw-url').fill('ws://bnet.example/ws');
+  await page.locator('#gw-save').click();
+  await expect(page.getByRole('status').filter({ hasText: 'Unencrypted' })).toBeVisible();
+  await expect(page.locator('.gateway-edit-list')).not.toContainText('Plain');
+  await page.locator('#gw-save').click();
+  await expect(page.locator('.gateway-edit-list')).toContainText('Plain');
+});

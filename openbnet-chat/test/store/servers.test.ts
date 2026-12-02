@@ -1,7 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   checkGateway,
+  isCleartext,
   LOCAL_GATEWAY,
+  uniqueId,
   loadOperatorGateways,
   mergeGateways,
   saveUserGateways,
@@ -18,6 +20,23 @@ describe('gateways', () => {
     expect(socketUrl('/ws', page)).toBe('wss://chat.example/ws');
     expect(socketUrl('/ws', 'http://localhost:5173/')).toBe('ws://localhost:5173/ws');
     expect(socketUrl('wss://war2.example/bridge/war2ru', page)).toBe('wss://war2.example/bridge/war2ru');
+  });
+
+  it('warns about unencrypted ws:// gateways that are not on this machine', () => {
+    const plain = checkGateway({ name: 'x', url: 'ws://bnet.example/ws' }, 'http://chat.example/', 'user');
+    expect(plain.ok && plain.warnings.join(' ')).toMatch(/[Uu]nencrypted/);
+    const local = checkGateway({ name: 'x', url: 'ws://127.0.0.1:6180/ws' }, 'http://localhost/', 'user');
+    expect(local.ok && local.warnings).toEqual([]);
+    expect(isCleartext('/ws', 'http://chat.example/')).toBe(true);
+    expect(isCleartext('/ws', 'https://chat.example/')).toBe(false);
+  });
+
+  it('keeps the first of gateways with the same id, and makes new ids unique', () => {
+    const one = { ...LOCAL_GATEWAY, id: 'x', name: 'One' };
+    const two = { ...LOCAL_GATEWAY, id: 'x', name: 'Two', source: 'user' as const };
+    expect(mergeGateways([one, { ...one, name: 'dup' }], [two, { ...two, name: 'dup2' }]).map((g) => g.name)).toEqual(['Two']);
+    expect(uniqueId('My Server', ['user-my-server', 'local'])).toBe('user-my-server-2');
+    expect(uniqueId('Local', ['local'])).toBe('user-local');
   });
 
   it('refuses bad URLs and warns about mixed content', () => {

@@ -24,3 +24,18 @@ describe('h', () => {
     expect(el.textContent).toBe('Stop');
   });
 });
+
+describe('chat lines', () => {
+  it('isolate names, so one name cannot reorder the line', async () => {
+    const { renderLine } = await import('../../src/ui/chat-log.ts');
+    const line = renderLine({ id: 1, kind: 'talk', name: 'مرحبا', text: 'hi' });
+    expect(line.querySelector('bdi')?.textContent).toBe('مرحبا');
+    expect(line.textContent).toBe('<مرحبا> hi');
+    const emote = renderLine({ id: 2, kind: 'emote', name: 'x', text: 'waves' });
+    expect(emote.querySelector('bdi')?.textContent).toBe('x');
+    expect(emote.textContent).toBe('<x waves>');
+    const whisper = renderLine({ id: 3, kind: 'whisper-in', name: 'x', text: 'psst' });
+    expect(whisper.textContent).toBe('<From: x> psst');
+    expect(whisper.querySelector('bdi')).not.toBeNull();
+  });
+});

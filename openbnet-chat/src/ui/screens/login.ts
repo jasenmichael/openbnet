@@ -5,7 +5,7 @@ import { h } from '../dom.ts';
 import { button, errorLine, field, input, panel } from '../widgets.ts';
 import { ChatError } from '../../protocol/transport.ts';
 import { failureText } from '../../store/session.ts';
-import { forgetPassword, rememberLogin, remembered } from '../../store/credentials.ts';
+import { canSavePassword, forgetPassword, rememberLogin, remembered } from '../../store/credentials.ts';
 import { gatewayScreen } from './gateway.ts';
 import { chatScreen } from './chat.ts';
 import { newAccountScreen } from './new-account.ts';
@@ -20,12 +20,19 @@ export interface LoginOptions {
 
 export function loginScreen(app: App, options: LoginOptions = {}): { element: HTMLElement; focus?: HTMLElement | null } {
   const gateway = app.gateway!;
-  const saved = remembered(gateway.id);
+  const saved = remembered(gateway, location.href);
+  const savable = canSavePassword(gateway, location.href);
   const name = field('Name:', input('text', { autocomplete: 'username', maxlength: 64, name: 'name' }), 'n');
   const password = field('Password:', input('password', { autocomplete: 'current-password', maxlength: 64, name: 'password' }), 'p');
   name.input.value = options.name ?? saved.name;
   if (!options.name && saved.password) password.input.value = saved.password;
-  const keep = h('input', { props: { type: 'checkbox', checked: saved.password !== null && !options.name }, attrs: { id: 'save-password' } });
+  const keep = h('input', {
+    props: { type: 'checkbox', checked: savable && saved.password !== null && !options.name, disabled: !savable },
+    attrs: { id: 'save-password', 'aria-describedby': savable ? null : 'save-password-why' },
+  });
+  const keepWhy = savable
+    ? null
+    : h('p', { class: 'notice small', attrs: { id: 'save-password-why' } }, "This gateway isn't encrypted (ws://), so the password can't be saved here.");
   const error = errorLine();
   if (options.message) error.textContent = options.message;
   const notice = h('p', { class: 'notice' });
@@ -51,7 +58,7 @@ export function loginScreen(app: App, options: LoginOptions = {}): { element: HT
     notice.textContent = 'Logging in…';
     try {
       await app.session.login(typed, password.input.value, app.channel());
-      rememberLogin(gateway.id, app.session.name, password.input.value, keep.checked);
+      rememberLogin(gateway, location.href, app.session.name, password.input.value, keep.checked);
       app.show(chatScreen(app));
     } catch (failure) {
       const code = failure instanceof ChatError ? failure.code : 'unreachable';
@@ -86,6 +93,7 @@ export function loginScreen(app: App, options: LoginOptions = {}): { element: HT
       name.row,
       password.row,
       h('label', { class: 'check' }, keep, ' Save password in this browser'),
+      keepWhy,
       error,
       notice,
       h(

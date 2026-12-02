@@ -10,6 +10,8 @@ export type FailureCode =
   | 'already_logged_in'
   | 'logged_in_elsewhere'
   | 'unreachable'
+  | 'server_closed'
+  | 'bad_input'
   | 'timeout'
   | 'closed'
   | 'bad_request';
@@ -73,6 +75,12 @@ export function oneLine(text: string, max = MAX_TEXT_BYTES): string {
     bytes += size;
   }
   return out;
+}
+
+/** Names and passwords: at most 64 bytes, no line breaks or control characters (they would end the line early). */
+export const MAX_CREDENTIAL_BYTES = 64;
+export function isPlainCredential(text: string): boolean {
+  return !/[\u0000-\u001f\u007f-\u009f]/.test(text) && encoder.encode(text).length <= MAX_CREDENTIAL_BYTES;
 }
 
 /** Talk is echoed locally; commands (`/w`, `/me`…) are not, since the server answers them. */

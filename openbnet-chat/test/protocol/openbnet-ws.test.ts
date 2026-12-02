@@ -157,6 +157,35 @@ describe('OpenbnetWsTransport', () => {
     c.close();
   });
 
+  it('times out once on connect, with no close event after', async () => {
+    const silent = (await import('node:net')).default.createServer(() => {});
+    const port = await listen(silent);
+    const t = new OpenbnetWsTransport(`ws://127.0.0.1:${port}/ws`, { timeoutMs: 100 });
+    const reasons: CloseReason[] = [];
+    t.onClose((r) => reasons.push(r));
+    await expect(t.connect()).rejects.toMatchObject({ code: 'timeout' });
+    await new Promise((r) => setTimeout(r, 200));
+    expect(reasons).toEqual([]);
+    expect(t.state).toBe('closed');
+    silent.close();
+  });
+
+  it('on a login timeout, resets and closes the socket', async () => {
+    const mute = httpServer();
+    const { WebSocketServer } = await import('ws');
+    const quiet = new WebSocketServer({ server: mute });
+    let serverSawClose = false;
+    quiet.on('connection', (ws) => ws.on('close', () => (serverSawClose = true)));
+    const port = await listen(mute);
+    const t = new OpenbnetWsTransport(`ws://127.0.0.1:${port}/ws`, { timeoutMs: 100 });
+    await t.connect();
+    await expect(t.login('Jaina', 'secret')).rejects.toEqual(new ChatError('timeout'));
+    expect(t.state).toBe('closed');
+    await until(() => serverSawClose);
+    for (const c of quiet.clients) c.terminate();
+    await close(mute);
+  });
+
   it('fails to connect with unreachable', async () => {
     const t = new OpenbnetWsTransport('ws://127.0.0.1:1/ws');
     await expect(t.connect()).rejects.toBeInstanceOf(ChatError);

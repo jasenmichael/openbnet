@@ -25,8 +25,18 @@ chat.example.org {
         root * /srv/openbnet-chat/dist
         file_server
     }
+    header {
+        Content-Security-Policy "default-src 'self'; connect-src 'self' wss:; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'"
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+    }
 }
 ```
+
+The `Content-Security-Policy` header matters: `frame-ancestors 'none'` (stops other sites framing the login screen)
+only works as a header, not in the page's `<meta>` tag. `connect-src` lists `wss:` for remote gateways; add `ws:` only
+if you list unencrypted ones, and add `https://other.example` if a remote openbnet's HTTP API should be reachable.
+`index.html` carries a looser `<meta>` policy as a fallback for hosts that can't set headers.
 
 Set `http.behind_proxy = true` in openbnet-server, so its limits see players' addresses.
 

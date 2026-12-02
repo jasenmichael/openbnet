@@ -2,5 +2,6 @@
   "appId": "org.openbnet.chat",
   "appName": "openbnet chat",
   "webDir": "dist",
+  "server": { "hostname": "chat.openbnet.app", "androidScheme": "https" },
   "android": { "allowMixedContent": false }
 }

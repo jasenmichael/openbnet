@@ -1,4 +1,5 @@
 // openbnet-server's HTTP API (openbnet-server/docs/API.md). Only for openbnet gateways; PvPGN has none.
+import { clean } from '../protocol/events.ts';
 
 type Fetch = typeof fetch;
 
@@ -99,7 +100,8 @@ export async function listChannels(base: string, fetcher: Fetch = fetch): Promis
     if (!Array.isArray(list)) return null;
     return list
       .filter((c): c is ChannelInfo => typeof c?.name === 'string' && typeof c?.users === 'number')
-      .map((c) => ({ name: c.name.slice(0, 64), users: c.users }));
+      .map((c) => ({ name: clean(c.name).slice(0, 64), users: c.users }))
+      .filter((c) => c.name !== '');
   } catch {
     return null;
   }

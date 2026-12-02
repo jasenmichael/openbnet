@@ -40,6 +40,8 @@ export const FAILURE_TEXT: Record<FailureCode, string> = {
   already_logged_in: 'This account is already logged in. Is your game running?',
   logged_in_elsewhere: 'You logged in elsewhere (your game?), so this chat was closed.',
   unreachable: "Can't reach the gateway.",
+  server_closed: 'The server closed the connection.',
+  bad_input: "Names and passwords can't contain line breaks or control characters, and are at most 64 bytes.",
   timeout: "The gateway didn't answer in time.",
   closed: 'The connection closed.',
   bad_request: 'The server did not understand the request.',

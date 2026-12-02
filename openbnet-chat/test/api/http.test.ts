@@ -58,6 +58,9 @@ describe('listChannels', () => {
     expect(await listChannels('', fakeFetch(200, [{ name: 'War2BNE', users: 3 }, { bad: 1 }]))).toEqual([
       { name: 'War2BNE', users: 3 },
     ]);
+    expect(await listChannels('', fakeFetch(200, [{ name: 'War\u202E2\u0007', users: 1 }, { name: '\u200B', users: 1 }]))).toEqual([
+      { name: 'War2', users: 1 },
+    ]);
     expect(await listChannels('', fakeFetch(500, {}))).toBeNull();
     expect(await listChannels('', fakeFetch(200, { not: 'a list' }))).toBeNull();
   });

@@ -3,6 +3,7 @@ import { clean, type ChatEvent } from './events.ts';
 import {
   ChatError,
   isCommand,
+  isPlainCredential,
   Listeners,
   MAX_CHANNEL_BYTES,
   oneLine,
@@ -58,6 +59,9 @@ export class OpenbnetWsTransport implements Transport {
       }
       this.socket = socket;
       const timer = setTimeout(() => {
+        // Settle once: detach first, so the close that follows reports nothing.
+        socket.onopen = socket.onmessage = socket.onclose = null;
+        this.state = 'closed';
         socket.close();
         reject(new ChatError('timeout', 'The gateway did not answer.'));
       }, this.options.timeoutMs ?? 15_000);
@@ -86,10 +90,17 @@ export class OpenbnetWsTransport implements Transport {
   }
 
   login(name: string, password: string): Promise<string> {
+    if (!isPlainCredential(name) || !isPlainCredential(password) || name === '')
+      return Promise.reject(new ChatError('bad_input'));
     if (!this.socket || this.state !== 'connected') return Promise.reject(new ChatError('closed'));
     this.state = 'authenticating';
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => this.failLogin('timeout'), this.options.timeoutMs ?? 15_000);
+      const timer = setTimeout(() => {
+        // No answer: give up on this socket; a late logged_in must not log us in unseen.
+        this.failLogin('timeout');
+        this.state = 'closed';
+        this.close();
+      }, this.options.timeoutMs ?? 15_000);
       this.pendingLogin = {
         resolve: (value) => {
           clearTimeout(timer);
