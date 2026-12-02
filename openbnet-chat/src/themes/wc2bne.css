@@ -1,0 +1,103 @@
+/*
+ * wc2bne: the default theme. An original look after the Warcraft II: Battle.net Edition chat screens: dark marble,
+ * gold bevelled frames, blue buttons, black boxes, yellow titles; parchment and red rows on the gateway screen.
+ * Every texture here is drawn with CSS gradients and SVG noise. No game art, logos or fonts.
+ */
+:root,
+[data-theme='wc2bne'] {
+  color-scheme: dark;
+  --font-ui: 16px/1.4 Arial, 'Liberation Sans', 'Helvetica Neue', Helvetica, sans-serif;
+  --font-text: 1rem/1.4 Arial, 'Liberation Sans', Helvetica, sans-serif;
+  --font-chat: 1rem/1.35 Arial, 'Liberation Sans', Helvetica, sans-serif;
+  --font-input: bold 1.15rem/1.2 Arial, 'Liberation Sans', Helvetica, sans-serif;
+  --font-label: bold 1.4rem/1.2 Arial, 'Liberation Sans', Helvetica, sans-serif;
+  --font-button: bold 1.3rem/1.2 Arial, 'Liberation Sans', Helvetica, sans-serif;
+  --font-title: bold 1.6rem/1.2 Georgia, 'DejaVu Serif', 'Times New Roman', serif;
+  --font-row: bold 1.3rem/1.2 Georgia, 'DejaVu Serif', 'Times New Roman', serif;
+  --font-carved: bold 1.5rem/1.2 Georgia, 'DejaVu Serif', serif;
+  --font-carved-small: bold 0.85rem/1.4 Georgia, 'DejaVu Serif', serif;
+  --font-badge: bold 0.7rem/1.3 Arial, 'Liberation Sans', sans-serif;
+
+  --text: #ffffff;
+  --text-muted: #c9d2e3;
+  --title: #f5f52e;
+  --title-shadow: 2px 2px 0 #000, 0 0 6px rgba(0, 0, 0, 0.8);
+  --logo: #ffcf33;
+  --logo-shadow: -1px -1px 0 #5a2600, 1px -1px 0 #5a2600, -1px 1px 0 #5a2600, 2px 2px 0 #3a1800, 0 0 10px #c0420088;
+  --focus: #fff46a;
+  --gold: #c9a23c;
+  --gold-dark: #7d6220;
+  --scrim: rgba(0, 0, 0, 0.62);
+  --select-bg: #1d3f80;
+
+  --page-bg: #0c0d10;
+  --stone-bg:
+    radial-gradient(ellipse at 30% 20%, transparent 30%, rgba(0, 0, 0, 0.6)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='700'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.006 0.012' numOctaves='5' seed='11'/%3E%3CfeColorMatrix values='0.42 0 0 0 0.03  0.4 0 0 0 0.03  0.4 0 0 0 0.035  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    #1b1c20;
+  --panel-bg:
+    linear-gradient(rgba(4, 10, 30, 0.25), rgba(4, 10, 30, 0.45)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='800'%3E%3Cfilter id='m'%3E%3CfeTurbulence type='turbulence' baseFrequency='0.004 0.011' numOctaves='6' seed='3'/%3E%3CfeColorMatrix values='0.18 0 0 0 0.02  0.32 0 0 0 0.05  0.75 0 0 0 0.12  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E"),
+    #0f2147;
+  --panel-dark: #0a1630;
+  --banner-bg:
+    linear-gradient(90deg, rgba(10, 24, 60, 0.2), rgba(40, 80, 140, 0.35) 50%, rgba(10, 24, 60, 0.2)),
+    var(--panel-bg);
+  --scroll-bg: linear-gradient(#efe2b8, #cdb47a);
+  --scroll-shadow: 0 2px 0 #6b5525, 0 3px 6px rgba(0, 0, 0, 0.5);
+
+  --frame-width: 3px;
+  --frame-image: linear-gradient(135deg, #fbe7a0, #a07a22 25%, #f2cf6a 45%, #6e5214 65%, #e7c35c 85%, #8d6a1d) 1;
+  --frame-shadow: 0 0 0 1px #000, inset 0 0 0 1px #000, 0 6px 18px rgba(0, 0, 0, 0.6);
+
+  --inset-bg: #000;
+  --inset-border: #4c4c4c;
+  --inset-border-light: #b9b9b9;
+  --inset-shadow: inset 2px 2px 0 #1a1a1a, 0 0 0 1px #8a7134;
+
+  --btn-bg: linear-gradient(180deg, #6f9ee0 0%, #2f64ad 22%, #174487 55%, #0d2c61 80%, #0a2350 100%);
+  --btn-text: #ffffff;
+  --btn-text-shadow: 2px 2px 0 #000;
+  --button-frame: linear-gradient(135deg, #fff0b0, #c8a03a 30%, #f5d570 50%, #7a5b16 75%, #d8b24e) 1;
+  --btn-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.35), inset -2px -2px 0 rgba(0, 0, 0, 0.55), 0 0 0 1px #000;
+  --btn-shadow-pressed: inset -2px -2px 0 rgba(255, 255, 255, 0.25), inset 2px 2px 0 rgba(0, 0, 0, 0.6), 0 0 0 1px #000;
+  --btn-disabled-bg: linear-gradient(180deg, #8c8c8c, #5b5b5b 50%, #3d3d3d);
+  --btn-disabled-text: #2a2a2a;
+  --btn-red-bg: linear-gradient(180deg, #8a1a14 0%, #6a0e0a 50%, #4b0806 100%);
+  --button-red-frame: linear-gradient(135deg, #3a0402, #a2291c 50%, #2a0201) 1;
+
+  --parchment-bg:
+    radial-gradient(ellipse at center, transparent 45%, rgba(70, 45, 15, 0.45) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='600'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.012' numOctaves='5' seed='5'/%3E%3CfeColorMatrix values='0.3 0 0 0 0.62  0.3 0 0 0 0.53  0.25 0 0 0 0.36  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E"),
+    #c9b285;
+  --parchment-ink: #2a1a08;
+  --carved: #fbf3dc;
+  --carved-shadow: 1px 1px 0 #2a1a08, -1px -1px 0 #2a1a08, 1px -1px 0 #2a1a08, -1px 1px 0 #2a1a08, 2px 2px 2px #000;
+  --row-bg: linear-gradient(180deg, #74120c 0%, #5c0d08 45%, #6c100a 100%);
+  --row-line: #2b0402;
+  --row-frame: #2b0402;
+  --row-text: #f3e04a;
+  --row-text-selected: #ffffff;
+  --row-selected: #f4e43c;
+
+  --profile-bar: linear-gradient(#1a2a9a, #0c147a);
+
+  --msg-text: #ffffff;
+  --msg-name: #f1f134;
+  --msg-self: #4cf2f2;
+  --msg-whisper: #b8b8b8;
+  --msg-whisper-out: #9aa6b8;
+  --msg-channel: #2ed12e;
+  --msg-info: #f1f134;
+  --msg-error: #ff5148;
+
+  --badge-text: #ffffff;
+  --badge-bg: #3c3c50;
+  --badge-border: #000;
+  --badge-admin: #2b38d8;
+  --badge-op: #d6b23c;
+  --badge-op-text: #000;
+  --badge-w2bn: #9a2a14;
+  --badge-star: #1f5a9a;
+  --badge-chat: #28665a;
+}

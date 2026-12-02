@@ -1,0 +1,8 @@
+node_modules/
+dist/
+android/
+ios/
+playwright-report/
+test-results/
+bridge/bridge.json
+*.log

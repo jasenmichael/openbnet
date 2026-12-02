@@ -1,0 +1,6 @@
+{
+  "appId": "org.openbnet.chat",
+  "appName": "openbnet chat",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}

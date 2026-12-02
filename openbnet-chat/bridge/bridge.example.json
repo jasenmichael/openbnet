@@ -1,0 +1,13 @@
+{
+  "listen": "127.0.0.1:6190",
+  "path": "/bridge/",
+  "origins": ["https://chat.example.org", "https://localhost"],
+  "targets": {
+    "local-pvpgn": "127.0.0.1:6112"
+  },
+  "maxPerAddress": 4,
+  "maxTotal": 500,
+  "idleSeconds": 900,
+  "clientBytesPerSecond": 512,
+  "behindProxy": true
+}
