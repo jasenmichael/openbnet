@@ -1,4 +1,11 @@
-# Implementation Plan: openbnet-chat
+# openbnet-chat v1
+
+- Change: `0003-openbnet-chat` · Issue: — (local id) · Type: feat
+- Status: Approved <!-- Draft → Approved → Built → Shipped -->
+- Created: 2026-12-01 (as `openbnet-chat/tasks/plan.md`)
+
+This was the implementation plan written before the workspace layout. It holds the design, the numbered decisions
+("decision 13") and the owner's answers. The tasks are in [plan.md](plan.md).
 
 ## Overview
 

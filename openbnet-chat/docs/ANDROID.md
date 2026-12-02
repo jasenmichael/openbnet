@@ -1,6 +1,6 @@
 # Android
 
-Decided (plan decision 7): **Capacitor**, wrapping the same `dist/`. No separate app code.
+Decided (decision 7 in [the spec](../../../.agents/docs/changes/0003-openbnet-chat/spec.md)): **Capacitor**, wrapping the same `dist/`. No separate app code.
 
 ```sh
 npm i -D @capacitor/cli @capacitor/core @capacitor/android

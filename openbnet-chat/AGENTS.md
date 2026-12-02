@@ -1,11 +1,14 @@
 # AGENTS.md
 
-Instructions for coding agents working on openbnet-chat. Paths are relative to this directory. Plan and tasks:
-[tasks/plan.md](tasks/plan.md), [tasks/todo.md](tasks/todo.md). Terms: [GLOSSARY.md](GLOSSARY.md), and
+Instructions for coding agents working on openbnet-chat. Paths are relative to this directory. Spec, plan and
+status (change 0003): [spec.md](../../.agents/docs/changes/0003-openbnet-chat/spec.md),
+[plan.md](../../.agents/docs/changes/0003-openbnet-chat/plan.md),
+[status.md](../../.agents/docs/changes/0003-openbnet-chat/status.md); the repo-wide workflow is in the root
+[AGENTS.md](../../AGENTS.md). Terms: [GLOSSARY.md](GLOSSARY.md), and
 [openbnet-server's](../openbnet-server/GLOSSARY.md) for the shared ones.
 
 A web chat client for openbnet-server (`/ws`) and PvPGN (bot protocol through `bridge/`). Plain TypeScript and Vite, no
-UI framework. The screens follow the Warcraft II: Battle.net Edition client (plan decision 13).
+UI framework. The screens follow the Warcraft II: Battle.net Edition client (decision 13 in the spec).
 
 ## Layout
 
@@ -49,4 +52,11 @@ npm run build && npm run fakes    # try the UI on http://127.0.0.1:4173 against 
    password in this browser", and are deleted after a wrong-password reply.
 6. Colours and fonts live in `src/themes/`. Layout CSS uses tokens only.
 7. Test-first. Each screen and rule has a unit or e2e test; the phone layout is tested at 390×844 and in landscape.
-8. Don't change openbnet-server from here; list what it needs in the plan (S1, S2).
+8. Don't change openbnet-server from here; list what it needs in the plan (S1, S2: tasks T27, T26).
+
+## Workflow
+
+The repo-wide workflow is in the root [AGENTS.md](../../AGENTS.md): a change folder in `.agents/docs/changes/` (spec,
+plan, status) for each piece of work, one commit per task, a CHANGELOG.md line for user-facing changes, and ADRs in
+`.agents/docs/adrs/` named `NNNN-openbnet-chat-<title>.md`. `mise run lint:openbnet-chat`, `test:openbnet-chat` and `build:openbnet-chat` from the
+root run this package's checks; the site goes to `build/openbnet-chat/`.

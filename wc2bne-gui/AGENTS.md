@@ -1,7 +1,9 @@
 # AGENTS.md
 
 Instructions for coding agents working on wc2bne-gui. Paths are relative to this directory. Terms:
-[wc2bne-linux's glossary](../wc2bne-linux/GLOSSARY.md). Spec and tickets: `../.scratch/wc2bne-gui/`.
+[wc2bne-linux's glossary](../wc2bne-linux/GLOSSARY.md). Spec and tickets (shipped):
+[change 0002](../../.agents/docs/changes/archive/0002-wc2bne-gui/spec.md). New work: a change folder, per the root
+[AGENTS.md](../../AGENTS.md).
 
 | Path | Responsibility |
 |---|---|
@@ -38,3 +40,10 @@ accessibility interface, as a screen reader would, and check what is shown and w
 running, edition absent), install again, Play in a window to the main menu, close the window (game keeps running),
 reopen (shows Running), game ends (ready); add, remove and select gateways with a non-ASCII name and save; UDP port;
 uninstall (maps kept). The menu entry passes `desktop-file-validate`. **Not verified:** a real desktop, the real `pkexec` prompt, a real download.
+
+## Workflow
+
+The repo-wide workflow is in the root [AGENTS.md](../../AGENTS.md): a change folder in `.agents/docs/changes/` (spec,
+plan, status) for each piece of work, one commit per task, a CHANGELOG.md line for user-facing changes, and ADRs in
+`.agents/docs/adrs/` named `NNNN-wc2bne-gui-<title>.md`. `mise run lint:wc2bne-gui`, `test:wc2bne-gui` and `build:wc2bne-gui` from the
+root run this package's checks.

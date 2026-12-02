@@ -5,8 +5,8 @@ Branch: `jasenmichael/workspace-adopt-skill-usage`
 PR: none
 
 ## Now
-- Open task: T4 (phase 2, docs and agent files)
-- Done this session: openbnet-chat added (b600270); phase 1 (T1–T3): workspace.json, scaffold, VERSION 0.1.0, this change folder
+- Open task: T11 (phase 3, source moves)
+- Done this session: openbnet-chat added; phase 1 (T1–T3); phase 2 (T4–T10): AGENTS.md, change folders 0002 (archived) and 0003, ADRs 0003–0026, docs/agents, README, SPEC, ROADMAP, CHANGELOG, docs/
 - Works: all four packages build and pass tests at their old paths
 - Broken / unknown: doctor reports root.unexpected for the four package folders and .scratch until phases 2–3
 - Tree: clean after the phase 1 commit

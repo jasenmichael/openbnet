@@ -1,4 +1,8 @@
-# Port PvPGN openly under GPL-3.0-or-later
+# 0004. openbnet-server: Port PvPGN openly under GPL-3.0-or-later
+
+- Status: Accepted
+- Date: 2026-11-25
+- Change: openbnet-server/docs/adr/0002-gpl-3-port.md before the workspace layout
 
 PvPGN's source headers allow GPL version 2 or any later version, and openbnet may reuse its code, so openbnet can't be relicensed permissively. We chose GPL-3.0-or-later because it is compatible with Apache-2.0 Rust libraries. Ported code must keep credit to PvPGN and its authors.
 

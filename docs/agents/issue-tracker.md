@@ -1,30 +1,33 @@
-# Issue tracker: Local Markdown
+# Issue tracker
 
-Issues and specs for this repo live as markdown files in `.scratch/`.
+Work is tracked as GitHub issues plus one change folder per issue in `.agents/docs/` (the workspace-changes skill).
+Before the workspace layout, issues were local markdown under `.scratch/`; those are now change folders.
 
 ## Conventions
 
-- One feature per directory: `.scratch/<feature-slug>/`
-- The spec is `.scratch/<feature-slug>/spec.md`
-- Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
-- Triage state is recorded as a `Status:` line near the top of each issue file (see `triage-labels.md` for the role strings)
-- Comments and conversation history append to the bottom of the file under a `## Comments` heading
+- **Idea, not ready:** one line in `.agents/docs/backlog.md`: `- <idea> — <why it matters> (YYYY-MM-DD)`.
+- **Issue:** a GitHub issue (`gh issue create`). Its number is the change id.
+- **Spec, plan, status:** `.agents/docs/changes/<id>-<slug>/{spec,plan,status}.md`, created with
+  `node scripts/workspace/change.mjs new <slug> --issue <n>`. Tasks are the checkbox lines in `plan.md`; there is no
+  separate ticket file. Name the package in the slug or title when a change belongs to one (`openbnet-chat-pwa`).
+- **Shipped:** `node scripts/workspace/change.mjs archive <id>` moves the folder to `.agents/docs/changes/archive/`.
+- Triage state is a GitHub label (see `triage-labels.md`); while the change is in flight, `status.md` says where it is.
 
 ## When a skill says "publish to the issue tracker"
 
-Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
+Open a GitHub issue, then create its change folder. With no `gh` and no GitHub access, use
+`change.mjs new <slug> --local` and say so in the spec.
 
 ## When a skill says "fetch the relevant ticket"
 
-Read the file at the referenced path. The user will normally pass the path or the issue number directly.
+Read the change folder (`node scripts/workspace/change.mjs show <id>`) and the GitHub issue (`gh issue view <n>`).
 
 ## Wayfinding operations
 
-Used by `/wayfinder`. The **map** is a file with one **child** file per ticket.
+Used by `/wayfinder`. The **map** is the change's `spec.md` (Notes / Decisions so far / Fog), and each **child** is a
+task line in its `plan.md`.
 
-- **Map**: `.scratch/<effort>/map.md` (the Notes / Decisions-so-far / Fog body).
-- **Child ticket**: `.scratch/<effort>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. A `Type:` line records the ticket type (`research`/`prototype`/`grilling`/`task`); a `Status:` line records `claimed`/`resolved`.
-- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
-- **Frontier**: scan `.scratch/<effort>/issues/` for files that are open, unblocked, and unclaimed; first by number wins.
-- **Claim**: set `Status: claimed` and save before any work.
-- **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then append a context pointer (gist + link) to the map's Decisions-so-far in `map.md`.
+- **Child ticket:** `- [ ] T<n> … — depends: T<m>`. The question goes in the task title or in a short section below.
+- **Frontier:** `node scripts/workspace/change.mjs tasks <id> --open`; first unblocked task by number wins.
+- **Claim:** name the task as the open task in `status.md` before any work.
+- **Resolve:** write the answer in the spec (or an ADR), then `node scripts/workspace/change.mjs tick <id> T<n>`.

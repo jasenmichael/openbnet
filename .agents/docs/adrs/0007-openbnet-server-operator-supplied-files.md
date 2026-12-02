@@ -1,4 +1,8 @@
-# Ship no Blizzard files; skip the version check without one
+# 0007. openbnet-server: Ship no Blizzard files; skip the version check without one
+
+- Status: Accepted
+- Date: 2026-11-25
+- Change: openbnet-server/docs/adr/0005-operator-supplied-files.md before the workspace layout
 
 At login, games download an MPQ the server names and run the DLL inside it. These MPQs carry Blizzard's signature.
 Warcraft II refused one whose signature we changed, so writing our own looks blocked; one with no signature wasn't tried. PvPGN ships them and icon files with its code, but its

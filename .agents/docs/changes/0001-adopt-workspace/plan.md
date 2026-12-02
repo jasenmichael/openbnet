@@ -37,13 +37,13 @@ None of these need the owner before applying. Each has a default that can be cha
 
 ## Phase 2: Docs and agent files
 
-- [ ] T4 [docs] Rewrite root AGENTS.md from the template and keep its monorepo rules (per-package AGENTS.md, .vendor, no game files/keys, GPL). CLAUDE.md is `@AGENTS.md` — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
-- [ ] T5 [docs] `.scratch/wc2bne-gui/` → `.agents/docs/changes/archive/0002-wc2bne-gui/` (spec.md, issues/). References: wc2bne-gui/AGENTS.md:4 — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
-- [ ] T6 [docs] `openbnet-chat/tasks/plan.md` → `.agents/docs/changes/0003-openbnet-chat/spec.md`. `tasks/todo.md` → `plan.md` (workspace task lines + the original details). Its status section goes to `status.md`. References: openbnet-chat/AGENTS.md:3,8, docs/ANDROID.md:3 — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
-- [ ] T7 [docs] `openbnet-server/docs/adr/0001..0005` → `.agents/docs/adrs/0003..0007-openbnet-server-*.md` — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
-- [ ] T8 [docs] `wc2bne-linux/docs/DECISIONS.md` (18 decisions) → `.agents/docs/adrs/0008..0025-wc2bne-linux-*.md`. DECISIONS.md stays as an index (decision N → ADR), so "decision 17" references still resolve — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
-- [ ] T9 [docs] Rewrite docs/agents/{issue-tracker,domain,triage-labels}.md for change folders and `.agents/docs/adrs/` — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
-- [ ] T10 [docs] Root README, SPEC.md (index of package specs), ROADMAP.md (Now/Next/Later from package roadmaps), CHANGELOG.md, docs/{index,install,usage,development}.md — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T4 [docs] Rewrite root AGENTS.md from the template and keep its monorepo rules (per-package AGENTS.md, .vendor, no game files/keys, GPL). CLAUDE.md is `@AGENTS.md` — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T5 [docs] `.scratch/wc2bne-gui/` → `.agents/docs/changes/archive/0002-wc2bne-gui/` (spec.md, issues/). References: wc2bne-gui/AGENTS.md:4 — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T6 [docs] `openbnet-chat/tasks/plan.md` → `.agents/docs/changes/0003-openbnet-chat/spec.md`. `tasks/todo.md` → `plan.md` (workspace task lines + the original details). Its status section goes to `status.md`. References: openbnet-chat/AGENTS.md:3,8, docs/ANDROID.md:3 — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T7 [docs] `openbnet-server/docs/adr/0001..0005` → `.agents/docs/adrs/0003..0007-openbnet-server-*.md` — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T8 [docs] `wc2bne-linux/docs/DECISIONS.md` (18 decisions) → `.agents/docs/adrs/0008..0025-wc2bne-linux-*.md`. DECISIONS.md stays as an index (decision N → ADR), so "decision 17" references still resolve — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T9 [docs] Rewrite docs/agents/{issue-tracker,domain,triage-labels}.md for change folders and `.agents/docs/adrs/` — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T10 [docs] Root README, SPEC.md (index of package specs), ROADMAP.md (Now/Next/Later from package roadmaps), CHANGELOG.md, docs/{index,install,usage,development}.md — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
 
 ## Phase 3: Source moves (one package per task)
 

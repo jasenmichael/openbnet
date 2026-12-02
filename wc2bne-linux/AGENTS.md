@@ -18,7 +18,7 @@ client correctly. There is no decompiled, patched or native game code here.
 |---|---|
 | [GLOSSARY.md](GLOSSARY.md) | Always; use these terms |
 | [docs/SPEC.md](docs/SPEC.md) | Before changing behavior: commands, settings, exit codes, security rules |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Before replacing an approach; lists what already failed |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Before replacing an approach: maps decisions 1–18 to their ADRs in `.agents/docs/adrs/`, which list what already failed |
 | [docs/REVERSE_ENGINEERING.md](docs/REVERSE_ENGINEERING.md) | Before touching gateways, ports, versions or networking |
 | [docs/TESTING.md](docs/TESTING.md) | Before claiming something works |
 | [docs/ROADMAP.md](docs/ROADMAP.md) | Before starting something new |
@@ -87,5 +87,7 @@ WC2BNE_HOME=/some/scratch/dir WC2BNE_OFFLINE=1 ./wc2bne play --window
 
 ## Keeping docs current
 
-Update SPEC.md when behavior changes, TESTING.md when something is verified or breaks, and append
-to DECISIONS.md when an approach is chosen or rejected.
+Update SPEC.md when behavior changes, TESTING.md when something is verified or breaks, and record an ADR
+(`node scripts/workspace/change.mjs adr "wc2bne-linux: <title>"` from the repo root) plus a row in DECISIONS.md when an
+approach is chosen or rejected. User-facing changes also get a CHANGELOG.md line at the root; work in flight has a change
+folder (see the root [AGENTS.md](../../AGENTS.md)).

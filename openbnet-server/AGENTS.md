@@ -3,7 +3,7 @@
 Instructions for coding agents working on openbnet-server. The crate and the program are called `openbnet`. Paths are relative to this directory.
 
 A Rust server that real Blizzard games connect to, based on PvPGN (`../.vendor/pvpgn-server`, read-only).
-No PHP, Lua or Westwood protocols. Terms are in [GLOSSARY.md](GLOSSARY.md), decisions in [docs/adr](docs/adr),
+No PHP, Lua or Westwood protocols. Terms are in [GLOSSARY.md](GLOSSARY.md), decisions in [`.agents/docs/adrs/`](../../.agents/docs/adrs/) (`NNNN-openbnet-server-*`),
 what comes next in [docs/ROADMAP.md](docs/ROADMAP.md). For people running a server:
 [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
@@ -55,3 +55,10 @@ The comparison with PvPGN and the load tests are in [docs/TESTING.md](docs/TESTI
    Use a throwaway `WC2BNE_HOME`, and stop processes by the PIDs you started.
 11. A new or changed setting goes in `assets/openbnet.toml` and docs/CONFIGURATION.md; a test checks that it is listed.
 12. Say which games were tested for real. Simulated clients prove only the protocol.
+
+## Workflow
+
+The repo-wide workflow is in the root [AGENTS.md](../../AGENTS.md): a change folder in `.agents/docs/changes/` (spec,
+plan, status) for each piece of work, one commit per task, a CHANGELOG.md line for user-facing changes, and ADRs in
+`.agents/docs/adrs/` named `NNNN-openbnet-server-<title>.md`. `mise run lint:openbnet-server`, `test:openbnet-server` and `build:openbnet-server` from the
+root run this package's checks; the binary goes to `build/openbnet-server/`.

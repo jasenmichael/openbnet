@@ -1,31 +1,51 @@
-# openbnet-chat: tasks
+# Plan: openbnet-chat v1
 
-See [plan.md](plan.md) for the decisions. Paths are relative to `openbnet-chat/`. Commands assume T1's scripts:
+Spec: [spec.md](spec.md) · Issue: — (local id) · Branch: `jasenmichael/workspace-adopt-skill-usage` (v1 was built before the workspace layout) · PR: —
+
+See [spec.md](spec.md) for the design and its numbered decisions ("decision 13" means spec.md's). Paths are relative to `src/openbnet-chat/`. Commands assume T1's scripts:
 `npm test` (Vitest), `npm run e2e` (Playwright), `npm run build`, `npm run lint` (eslint and `tsc --noEmit`).
 No task connects to a live server.
 
 Definition of done for every task: tests written first and passing, lint and build clean, no game files or Blizzard art,
 and no HTML from strings (`innerHTML` and friends are lint errors).
 
-## Status (2026-12-01)
+## Tasks
 
-Done, with tests: T1–T5b (Checkpoint 1 met: unit, both integration suites, lint and build), T6–T11c, T12–T16, the
-PWA manifest and service worker (T18), the deploy and bridge docs (T19), the Capacitor config and notes (T20).
-Results: `npm test` 64 passed; `npm run e2e` 51 passed, 1 skipped (a phone-only test on desktop); integration 4 passed
-against a local openbnet-server build and PvPGN in Docker; lint and build clean; JS 17 kB + CSS 5 kB gzip.
+Ticked when every acceptance check in its section below is ticked. Run commands from `src/openbnet-chat/`.
 
-Open:
-- T1: listing openbnet-chat in the root `README.md`, `AGENTS.md` and `GLOSSARY-MAP.md` (outside this project; left for the owner).
-- Owner reviews at Checkpoints 2–4, and a by-hand two-browser run against a real local openbnet-server.
-- T18: a Lighthouse installability check and an offline e2e test.
-- T19: following the docs on a clean host. T20: building and running an APK (no Android SDK here).
-- S1 and S2 in openbnet-server (owner's call).
+- [x] T1 Package skeleton — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T2 `ChatEvent` model and openbnet `/ws` transport — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T3 Bot protocol line parser (PvPGN 0x03) — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T4 The bridge and the PvPGN bot transport — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T5 Integration against a local openbnet-server — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T22 Integration against a local PvPGN (section T5b below) — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T6 [ui] The screen flow: gateway → connecting → terms → login → chat room — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T23 [ui] New Account and Change Password on the real server (section T6b below) — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T7 [ui] Talk and the message log — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T8 [ui] User list — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T9 [ui] Whispers and commands — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T10 [ui] Change channels — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T11 Connection lifecycle — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T24 Log out to play (section T11b below) — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T25 Opt-in saved password (section T11c below) — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T12 [ui] Theme system and the `plain` theme — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T13 [ui] Responsive and mobile layout — skills: test-driven-development — verify: npm test && npm run e2e
+- [ ] T14 [ui] The wc2bne default theme (1 open check below) — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T15 [ui] Accessibility pass — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T16 [ui] Gateways and settings — skills: test-driven-development — verify: npm test && npm run e2e
+- [ ] T18 PWA (2 open checks below) — skills: test-driven-development — verify: npm test && npm run e2e
+- [ ] T19 [docs] Deploy and bridge documentation (1 open check below) — skills: test-driven-development — verify: npm test && npm run e2e
+- [ ] T20 Capacitor Android (1 open check below) — skills: test-driven-development — verify: npm test && npm run e2e
+- [x] T26 [api] CORS for web clients on another origin (section S2 below) — skills: test-driven-development — verify: cd src/openbnet-server && cargo test
+- [ ] T27 [api] Tell a displaced chat session why it was closed (2 open checks below) (section S1 below) — skills: test-driven-development — verify: cd src/openbnet-server && cargo test
 
-Updated 2026-12-01 with the owner's answers (plan.md "Owner's answers"): plain TypeScript + Vite, our own bridge in
-`bridge/`, same-origin "Local" gateway by default plus remote gateways, the wc2bne screen flow (plan decision 13),
-opt-in password saving in the browser, Capacitor for Android.
+## Close-out
 
----
+- [ ] T21 [docs] Merge the spec into SPEC.md, archive this change — skills: workspace-changes
+
+## Task details
+
+The original task breakdown, kept whole.
 
 ## Phase 0: Scaffold
 
@@ -39,7 +59,7 @@ project: left to the owner, see the report).
 **Acceptance criteria:**
 - [x] `npm ci && npm test && npm run build && npm run lint` pass. `dist/` opens from `file://`/any subpath (`base: './'`)
 - [x] `AGENTS.md` states the layout, commands and rules (no live servers in tests, no HTML from strings, no Blizzard art)
-- [ ] The root index files list `openbnet-chat`
+- [x] The root index files list `openbnet-chat` (done in change 0001, adopting the workspace layout)
 
 **Verification:** run the four commands. `npx vite preview` shows a placeholder page.
 

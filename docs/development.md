@@ -1,4 +1,4 @@
-# Developing Openbnet
+# Developing openbnet
 
 ## Set up
 
@@ -6,9 +6,12 @@
 2. In the repo: `mise install` (pinned tools) and `mise run setup` (agent skills).
 3. Check everything: `mise run ci`.
 
+System packages the tests need (Debian/Ubuntu names): `xvfb dbus python3-gi gir1.2-gtk-3.0` for wc2bne-gui. bats,
+node and rust come from mise. Each package's AGENTS.md lists its own commands; `mise run test:<package>` runs one.
+
 | Task | What it does |
 |---|---|
-| `mise run lint` / `test` / `build` | Per package; build output goes to `build/<package>/` |
+| `mise run lint` / `test` / `build` | Every package; `lint:<package>` etc. for one. Build output goes to `build/<package>/` |
 | `mise run doctor` | Checks the layout and conventions |
 | `mise run version:sync` | Writes `VERSION` into every package manifest |
 | `mise run setup` | Installs and links the agent skills listed in `.agents/workspace.json` |
@@ -20,7 +23,7 @@ See [AGENTS.md](../AGENTS.md#layout). In short: code in `src/<package>/`, human 
 ## From idea to release
 
 1. **Idea:** add it to `.agents/docs/backlog.md` or open an issue.
-2. **Spec:** `node scripts/workspace/change.mjs new <slug> --issue <n>` creates `.agents/docs/changes/<n>-<slug>/spec.md`. Write what and why, with testable requirements.
+2. **Spec:** `node scripts/workspace/change.mjs new <slug> --issue <n>` (name the package in the slug when the change belongs to one) creates `.agents/docs/changes/<n>-<slug>/spec.md`. Write what and why, with testable requirements.
 3. **Plan:** fill `plan.md` with phases of small tasks. Each task has tags and the skills to use.
 4. **Build:** branch `feat/<n>-<slug>`, open a draft PR, then one commit per task with its changelog line. Tick the task in `plan.md`.
 5. **Review:** run the review skills each task lists, then mark the PR ready.
@@ -30,6 +33,15 @@ See [AGENTS.md](../AGENTS.md#layout). In short: code in `src/<package>/`, human 
 ### Hotfixes
 
 Urgent and small: branch `hotfix/<slug>` from `main`, fix with a test, add a `Fixed` or `Security` changelog line, PR to `main`. After it merges, update every open PR from `main`.
+
+## Packages
+
+| Package | Folder | Commands (from its folder) |
+|---|---|---|
+| wc2bne-linux | `src/wc2bne-linux/` | `bats test` |
+| wc2bne-gui | `src/wc2bne-gui/` | `python3 -m test` |
+| openbnet-server | `src/openbnet-server/` | `cargo test`, `cargo clippy --all-targets -- -D warnings`, `cargo fmt --check` (binaries in `build/openbnet-server/`) |
+| openbnet-chat | `src/openbnet-chat/` | `npm ci`, `npm test`, `npm run lint`, `npm run build` (to `build/openbnet-chat/`), `npm run e2e` |
 
 ## Conventions
 
