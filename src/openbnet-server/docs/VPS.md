@@ -24,7 +24,7 @@ curl -sSf https://sh.rustup.rs | sh -s -- -y
 git clone https://github.com/jasenmichael/openbnet.git
 cd openbnet/src/openbnet-server
 cargo build --release
-sudo install target/release/openbnet /usr/local/bin/
+sudo install ../../build/openbnet-server/release/openbnet /usr/local/bin/
 ```
 
 **2. Give it a user and a folder.**
@@ -62,7 +62,7 @@ sudo ufw enable
 | See the log | `journalctl -u openbnet -f` |
 | Apply changed settings | `sudo systemctl reload openbnet`. Settings are in `/var/lib/openbnet/openbnet.toml` |
 | Restart | `sudo systemctl restart openbnet` |
-| Update | `cd ~/openbnet && git pull && cd src/openbnet-server && cargo build --release && sudo install target/release/openbnet /usr/local/bin/ && sudo systemctl restart openbnet` |
+| Update | `cd ~/openbnet && git pull && cd src/openbnet-server && cargo build --release && sudo install ../../build/openbnet-server/release/openbnet /usr/local/bin/ && sudo systemctl restart openbnet` |
 | Back up | `sudo systemctl stop openbnet && sudo tar czf openbnet-backup.tgz -C /var/lib openbnet && sudo systemctl start openbnet` |
 
 ## With Docker

@@ -1,6 +1,8 @@
 # Deployment
 
-`npm ci && npm run build` makes `dist/`: static files with relative paths. Serve them from anywhere.
+`npm ci && npm run build` (in `src/openbnet-chat/`) makes `build/openbnet-chat/` at the repo root: static files with
+relative paths. Serve them from anywhere, for example after copying them:
+`sudo rsync -a --delete ../../build/openbnet-chat/ /srv/openbnet-chat/`.
 
 ## Recommended: the same address as openbnet-server
 
@@ -22,7 +24,7 @@ chat.example.org {
         reverse_proxy 127.0.0.1:6190     # only if you run a bridge for PvPGN
     }
     handle {
-        root * /srv/openbnet-chat/dist
+        root * /srv/openbnet-chat
         file_server
     }
     header {
@@ -44,7 +46,7 @@ nginx: the same routes; `/ws` and `/bridge/` need `proxy_http_version 1.1`, `Upg
 
 ## Gateways: servers.json
 
-`dist/servers.json` lists the gateways players see first. Edit it after building; it is read on every start.
+`build/openbnet-chat/servers.json` lists the gateways players see first. Edit it after building; it is read on every start.
 
 | Field | |
 |---|---|

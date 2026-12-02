@@ -1,6 +1,6 @@
 # Android
 
-Decided (decision 7 in [the spec](../../../.agents/docs/changes/0003-openbnet-chat/spec.md)): **Capacitor**, wrapping the same `dist/`. No separate app code.
+Decided (decision 7 in [the spec](../../../.agents/docs/changes/0003-openbnet-chat/spec.md)): **Capacitor**, wrapping the same build (`build/openbnet-chat/`). No separate app code.
 
 ```sh
 npm i -D @capacitor/cli @capacitor/core @capacitor/android
@@ -10,7 +10,7 @@ npx cap sync android
 npx cap open android         # or: cd android && ./gradlew assembleDebug
 ```
 
-`capacitor.config.json` sets `webDir: dist`, the app id `org.openbnet.chat`, and `server.hostname: chat.openbnet.app`,
+`capacitor.config.json` sets `webDir: ../../build/openbnet-chat`, the app id `org.openbnet.chat`, and `server.hostname: chat.openbnet.app`,
 so the app's origin is `https://chat.openbnet.app` instead of the `https://localhost` every Capacitor app shares.
 
 ## What differs inside the app

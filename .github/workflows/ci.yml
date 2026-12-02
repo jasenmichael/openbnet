@@ -18,8 +18,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+      - name: System packages for wc2bne-gui's tests (GTK 3, AT-SPI, Xvfb, D-Bus)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends xvfb dbus at-spi2-core python3-gi gir1.2-gtk-3.0 gir1.2-atspi-2.0
       - uses: jdx/mise-action@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "src/openbnet-server -> ../../build/openbnet-server"
       - run: mise run ci
+
+  e2e:
+    name: openbnet-chat e2e (Playwright)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: jdx/mise-action@v4
+      - run: mise run deps:openbnet-chat
+      - name: Install Chromium for Playwright
+        working-directory: src/openbnet-chat
+        run: npx playwright install --with-deps chromium
+      - run: mise run e2e:openbnet-chat
 
   pr:
     name: PR conventions

@@ -1,4 +1,4 @@
-// Serves dist/ with a fake openbnet (/ws, /api) and the real bridge (/bridge/test) to a fake PvPGN bot server.
+// Serves the build (build/openbnet-chat/ at the repo root) with a fake openbnet (/ws, /api) and the real bridge (/bridge/test) to a fake PvPGN bot server.
 // For e2e tests, screenshots and trying the UI without a real server. Never a live server.
 //   npm run build && npm run fakes        → http://127.0.0.1:4173
 import http from 'node:http';
@@ -11,7 +11,7 @@ import { listen } from './listen.ts';
 import { createBridge } from '../../bridge/bridge.ts';
 
 const port = Number(process.env.FAKE_PORT ?? 4173);
-const root = resolve(import.meta.dirname, '../../dist');
+const root = resolve(import.meta.dirname, '../../../../build/openbnet-chat');
 const TYPES: Record<string, string> = {
   '.html': 'text/html; charset=utf-8',
   '.js': 'text/javascript',

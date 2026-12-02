@@ -1,4 +1,4 @@
-// Opt-in: OPENBNET_BIN=../openbnet-server/target/debug/openbnet npm run test:integration
+// Opt-in: OPENBNET_BIN=../../build/openbnet-server/debug/openbnet npm run test:integration
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { resolve } from 'node:path';
 import { OpenbnetWsTransport } from '../../src/protocol/openbnet-ws.ts';

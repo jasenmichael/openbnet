@@ -180,7 +180,7 @@ Copy the certificate for your domain into the data folder, readable by the serve
 ## As a service
 
 ```sh
-sudo install target/release/openbnet /usr/local/bin/
+sudo install ../../build/openbnet-server/release/openbnet /usr/local/bin/
 sudo useradd --system --home /var/lib/openbnet openbnet
 sudo install -d -o openbnet -g openbnet /var/lib/openbnet/files
 ```

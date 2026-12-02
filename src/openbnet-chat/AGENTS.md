@@ -32,9 +32,9 @@ UI framework. The screens follow the Warcraft II: Battle.net Edition client (dec
 npm ci
 npm test                 # unit and fake-server tests, about 1 s
 npm run lint             # tsc and eslint
-npm run build            # dist/
+npm run build            # ../../build/openbnet-chat/
 npm run e2e              # Playwright, desktop and phone, about 45 s; builds first
-OPENBNET_BIN=../openbnet-server/target/debug/openbnet OPENBNET_PVPGN_IMAGE=wc2bne-pvpgn-test npm run test:integration
+OPENBNET_BIN=../../build/openbnet-server/debug/openbnet OPENBNET_PVPGN_IMAGE=wc2bne-pvpgn-test npm run test:integration
 npm run build && npm run fakes    # try the UI on http://127.0.0.1:4173 against the fakes
 ```
 

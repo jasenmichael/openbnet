@@ -54,13 +54,13 @@ None of these need the owner before applying. Each has a default that can be cha
 
 ## Phase 4: Tooling
 
-- [ ] T15 [infra] mise.toml: node, rust, python, bats. Tasks lint/test/build per package. `mise run ci`. CI workflow installs GTK/Xvfb for wc2bne-gui — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
-- [ ] T16 [infra] Build output → `build/<pkg>/`: `src/openbnet-server/.cargo/config.toml` (target-dir), vite `outDir`, capacitor `webDir`, `test/fakes/serve.ts`, eslint ignores. Docs follow (`target/release/openbnet` → `build/openbnet-server/release/openbnet`) — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
-- [ ] T17 [infra] `mise run version:sync` (no-op at 0.1.0), skills sync, doctor green — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T15 [infra] mise.toml: node, rust, python, bats. Tasks lint/test/build per package. `mise run ci`. CI workflow installs GTK/Xvfb for wc2bne-gui — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T16 [infra] Build output → `build/<pkg>/`: `src/openbnet-server/.cargo/config.toml` (target-dir), vite `outDir`, capacitor `webDir`, `test/fakes/serve.ts`, eslint ignores. Docs follow (`target/release/openbnet` → `build/openbnet-server/release/openbnet`) — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T17 [infra] `mise run version:sync` (no-op at 0.1.0), skills sync, doctor green — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
 
 ## Phase 5: Approved decisions
 
-- [ ] T18 [infra] None (no deletions) — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
+- [x] T18 [infra] None (no deletions) — skills: incremental-implementation — verify: node scripts/workspace/doctor.mjs
 
 ## Moved paths
 

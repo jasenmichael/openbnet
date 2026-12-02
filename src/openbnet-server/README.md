@@ -27,8 +27,8 @@ The program is called `openbnet`.
 git clone https://github.com/jasenmichael/openbnet.git
 cd openbnet/src/openbnet-server
 cargo build --release
-./target/release/openbnet setup      # who plays, and where; optional
-./target/release/openbnet serve
+../../build/openbnet-server/release/openbnet setup      # who plays, and where; optional
+../../build/openbnet-server/release/openbnet serve
 ```
 
 Or with [Docker Compose](docs/DEPLOYMENT.md#docker-compose).
@@ -53,7 +53,7 @@ openbnet contains none of Blizzard's files.
 Make yourself an administrator. The server may be running:
 
 ```sh
-./target/release/openbnet create-account YourName --role admin    # or: set-role YourName admin
+../../build/openbnet-server/release/openbnet create-account YourName --role admin    # or: set-role YourName admin
 ```
 
 The rest is optional.
