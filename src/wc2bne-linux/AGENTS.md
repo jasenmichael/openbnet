@@ -41,7 +41,7 @@ client correctly. There is no decompiled, patched or native game code here.
 | `test/*.bats`, `test/stubs/`, `test/helper.bash` | Tests and stand-ins |
 | `data/` | **The owner's real data folder.** Git-ignored. Don't test in it; set `WC2BNE_HOME` |
 
-`../.vendor/` is shared third-party material. Leave it alone.
+`../../.vendor/` is shared third-party material. Leave it alone.
 
 ## Commands
 

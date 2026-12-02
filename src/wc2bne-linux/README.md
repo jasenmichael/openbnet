@@ -18,7 +18,7 @@ other distros are untested.
 
 ```sh
 git clone <this repository> wc2bne
-cd wc2bne/wc2bne-linux
+cd wc2bne/src/wc2bne-linux
 ./wc2bne doctor
 ./wc2bne install            # downloads the installer (50 MB) if needed
 ./wc2bne play
